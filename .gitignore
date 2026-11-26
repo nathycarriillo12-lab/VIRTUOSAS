@@ -1,0 +1,5 @@
+node_modules/
+video02/tts/*.onnx
+video02/tts/*.bin
+video02/tts/test_*.wav
+video02/out/master.mp4

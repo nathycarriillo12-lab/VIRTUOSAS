@@ -1,0 +1,101 @@
+{
+ "fps": 30,
+ "total": 1404,
+ "scenes": [
+  {
+   "name": "hook",
+   "from": 0,
+   "dur": 88
+  },
+  {
+   "name": "room",
+   "from": 88,
+   "dur": 80
+  },
+  {
+   "name": "temporal",
+   "from": 168,
+   "dur": 51
+  },
+  {
+   "name": "face",
+   "from": 219,
+   "dur": 79
+  },
+  {
+   "name": "vajilla",
+   "from": 298,
+   "dur": 60
+  },
+  {
+   "name": "viaje",
+   "from": 358,
+   "dur": 49
+  },
+  {
+   "name": "caja",
+   "from": 407,
+   "dur": 60
+  },
+  {
+   "name": "pausa",
+   "from": 467,
+   "dur": 108
+  },
+  {
+   "name": "dios",
+   "from": 575,
+   "dur": 47
+  },
+  {
+   "name": "biblia",
+   "from": 622,
+   "dur": 93
+  },
+  {
+   "name": "completa",
+   "from": 715,
+   "dur": 97
+  },
+  {
+   "name": "deseo",
+   "from": 812,
+   "dur": 57
+  },
+  {
+   "name": "proposito",
+   "from": 869,
+   "dur": 130
+  },
+  {
+   "name": "abre",
+   "from": 999,
+   "dur": 52
+  },
+  {
+   "name": "cuadro",
+   "from": 1051,
+   "dur": 33
+  },
+  {
+   "name": "taza",
+   "from": 1084,
+   "dur": 45
+  },
+  {
+   "name": "chat",
+   "from": 1129,
+   "dur": 60
+  },
+  {
+   "name": "final",
+   "from": 1189,
+   "dur": 133
+  },
+  {
+   "name": "logo",
+   "from": 1322,
+   "dur": 82
+  }
+ ]
+}
