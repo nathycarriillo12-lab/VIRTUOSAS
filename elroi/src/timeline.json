@@ -1,0 +1,190 @@
+{
+ "mode": "provisional",
+ "duration": 59.583,
+ "lines": [
+  {
+   "id": "a1",
+   "text": "Le dijiste: «¡Qué felicidad, amiga!»,",
+   "start": 0.35,
+   "end": 1.865
+  },
+  {
+   "id": "a2",
+   "text": "y lo dijiste en serio.",
+   "start": 2.065,
+   "end": 3.58
+  },
+  {
+   "id": "b1",
+   "text": "Pero esa noche, ya sola,",
+   "start": 4.06,
+   "end": 5.575
+  },
+  {
+   "id": "b2",
+   "text": "te salió una pregunta que no le has contado a nadie:",
+   "start": 5.815,
+   "end": 9.149
+  },
+  {
+   "id": "c1",
+   "text": "«Dios… ¿te olvidaste de mí?»",
+   "start": 9.629,
+   "end": 11.144
+  },
+  {
+   "id": "d1",
+   "text": "Sentirlo no te hace mala persona.",
+   "start": 11.944,
+   "end": 13.762
+  },
+  {
+   "id": "d2",
+   "text": "Y no eres la primera.",
+   "start": 14.042,
+   "end": 15.557
+  },
+  {
+   "id": "e1",
+   "text": "En Génesis 16 encontramos a Agar,",
+   "start": 16.037,
+   "end": 17.855
+  },
+  {
+   "id": "e2",
+   "text": "una mujer extranjera, maltratada y huyendo hacia el desierto.",
+   "start": 18.055,
+   "end": 20.783
+  },
+  {
+   "id": "e3",
+   "text": "Nadie sale a buscarla.",
+   "start": 21.103,
+   "end": 22.315
+  },
+  {
+   "id": "f1",
+   "text": "Pero Dios sí.",
+   "start": 22.875,
+   "end": 23.784
+  },
+  {
+   "id": "f2",
+   "text": "La encuentra junto a una fuente,",
+   "start": 24.184,
+   "end": 26.002
+  },
+  {
+   "id": "f3",
+   "text": "conoce su situación",
+   "start": 26.162,
+   "end": 27.071
+  },
+  {
+   "id": "f4",
+   "text": "y la llama por su nombre.",
+   "start": 27.191,
+   "end": 29.009
+  },
+  {
+   "id": "g1",
+   "text": "Y Agar reconoce algo que cambiaría su manera de mirar aquel encuentro:",
+   "start": 29.489,
+   "end": 33.126
+  },
+  {
+   "id": "g2",
+   "text": "Dios la había visto.",
+   "start": 33.366,
+   "end": 34.578
+  },
+  {
+   "id": "h1",
+   "text": "Por eso lo llama «El-Roi»:",
+   "start": 35.058,
+   "end": 36.573
+  },
+  {
+   "id": "h2",
+   "text": "el Dios que me ve.",
+   "start": 36.813,
+   "end": 38.328
+  },
+  {
+   "id": "i1",
+   "text": "Su historia no se resolvió en ese momento.",
+   "start": 38.968,
+   "end": 41.392
+  },
+  {
+   "id": "i2",
+   "text": "Pero en medio de su aflicción descubrió que no era invisible para Dios.",
+   "start": 41.672,
+   "end": 45.612
+  },
+  {
+   "id": "j1",
+   "text": "Que la vida de otras avance de otra forma",
+   "start": 46.172,
+   "end": 48.899
+  },
+  {
+   "id": "j2",
+   "text": "no significa que Dios haya dejado de verte a ti.",
+   "start": 49.019,
+   "end": 52.049
+  },
+  {
+   "id": "k1",
+   "text": "Puede que nadie haya escuchado esa pregunta de anoche.",
+   "start": 52.609,
+   "end": 55.337
+  },
+  {
+   "id": "k2",
+   "text": "Dios sí.",
+   "start": 55.977,
+   "end": 56.583
+  }
+ ],
+ "cues": {
+  "a1_que": 0.956,
+  "a2_serio": 3.277,
+  "b1_noche": 4.666,
+  "b1_sola": 5.272,
+  "b2_pregunta": 6.725,
+  "b2_nadie": 8.846,
+  "c1_te": 9.932,
+  "c1_mi": 10.841,
+  "d1_mala": 13.156,
+  "d2_primera": 15.254,
+  "e1_genesis": 16.34,
+  "e1_agar": 17.552,
+  "e2_extranjera": 18.662,
+  "e2_maltratada": 18.965,
+  "e2_huyendo": 19.571,
+  "e2_desierto": 20.48,
+  "e3_nadie": 21.103,
+  "e3_buscarla": 22.012,
+  "f1_dios": 23.178,
+  "f1_si": 23.481,
+  "f2_fuente": 25.699,
+  "f3_situacion": 26.768,
+  "f4_nombre": 28.706,
+  "g1_mirar": 32.217,
+  "g1_encuentro": 32.823,
+  "g2_visto": 34.275,
+  "h1_elroi": 36.27,
+  "h2_ve": 38.025,
+  "i1_momento": 41.089,
+  "i2_afliccion": 43.188,
+  "i2_invisible": 44.703,
+  "j1_otras": 47.384,
+  "j1_forma": 48.596,
+  "j2_dios": 49.928,
+  "j2_verte": 51.14,
+  "k1_nadie": 53.215,
+  "k1_anoche": 55.034,
+  "k2_si": 56.28
+ }
+}

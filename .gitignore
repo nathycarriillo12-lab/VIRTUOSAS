@@ -3,3 +3,6 @@ video02/tts/*.onnx
 video02/tts/*.bin
 video02/tts/test_*.wav
 video02/out/master.mp4
+elroi/node_modules
+elroi/out/master.mp4
+elroi/out/PREVIEW_*
