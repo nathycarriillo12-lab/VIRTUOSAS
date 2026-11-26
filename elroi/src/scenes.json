@@ -1,121 +1,121 @@
 {
  "fps": 30,
- "total": 1787,
+ "total": 1765,
  "scenes": [
   {
    "name": "hook",
    "from": 0,
-   "dur": 60
-  },
-  {
-   "name": "serio",
-   "from": 60,
-   "dur": 59
-  },
-  {
-   "name": "noche",
-   "from": 119,
-   "dur": 54
-  },
-  {
-   "name": "pregunta",
-   "from": 173,
-   "dur": 111
-  },
-  {
-   "name": "olvidaste",
-   "from": 284,
    "dur": 71
   },
   {
+   "name": "serio",
+   "from": 71,
+   "dur": 41
+  },
+  {
+   "name": "noche",
+   "from": 112,
+   "dur": 56
+  },
+  {
+   "name": "pregunta",
+   "from": 168,
+   "dur": 94
+  },
+  {
+   "name": "olvidaste",
+   "from": 262,
+   "dur": 72
+  },
+  {
    "name": "sentirlo",
-   "from": 355,
-   "dur": 65
+   "from": 334,
+   "dur": 69
   },
   {
    "name": "primera",
-   "from": 420,
-   "dur": 58
+   "from": 403,
+   "dur": 46
   },
   {
    "name": "genesis",
-   "from": 478,
-   "dur": 62
-  },
-  {
-   "name": "desierto",
-   "from": 540,
-   "dur": 90
-  },
-  {
-   "name": "nadie",
-   "from": 630,
-   "dur": 55
-  },
-  {
-   "name": "diossi",
-   "from": 685,
-   "dur": 39
-  },
-  {
-   "name": "fuente",
-   "from": 724,
-   "dur": 59
-  },
-  {
-   "name": "nombre",
-   "from": 783,
-   "dur": 100
-  },
-  {
-   "name": "mirar",
-   "from": 883,
-   "dur": 116
-  },
-  {
-   "name": "visto",
-   "from": 999,
-   "dur": 51
-  },
-  {
-   "name": "elroi",
-   "from": 1050,
-   "dur": 116
-  },
-  {
-   "name": "historia",
-   "from": 1166,
-   "dur": 83
-  },
-  {
-   "name": "invisible",
-   "from": 1249,
-   "dur": 133
-  },
-  {
-   "name": "otras",
-   "from": 1382,
+   "from": 449,
    "dur": 87
   },
   {
+   "name": "desierto",
+   "from": 536,
+   "dur": 100
+  },
+  {
+   "name": "nadie",
+   "from": 636,
+   "dur": 54
+  },
+  {
+   "name": "diossi",
+   "from": 690,
+   "dur": 64
+  },
+  {
+   "name": "fuente",
+   "from": 754,
+   "dur": 55
+  },
+  {
+   "name": "nombre",
+   "from": 809,
+   "dur": 89
+  },
+  {
+   "name": "mirar",
+   "from": 898,
+   "dur": 126
+  },
+  {
+   "name": "visto",
+   "from": 1024,
+   "dur": 65
+  },
+  {
+   "name": "elroi",
+   "from": 1089,
+   "dur": 87
+  },
+  {
+   "name": "historia",
+   "from": 1176,
+   "dur": 79
+  },
+  {
+   "name": "invisible",
+   "from": 1255,
+   "dur": 119
+  },
+  {
+   "name": "otras",
+   "from": 1374,
+   "dur": 75
+  },
+  {
    "name": "verte",
-   "from": 1469,
-   "dur": 106
+   "from": 1449,
+   "dur": 86
   },
   {
    "name": "anoche",
-   "from": 1575,
-   "dur": 101
+   "from": 1535,
+   "dur": 107
   },
   {
    "name": "final",
-   "from": 1676,
-   "dur": 59
+   "from": 1642,
+   "dur": 70
   },
   {
    "name": "logo",
-   "from": 1735,
-   "dur": 52
+   "from": 1712,
+   "dur": 53
   }
  ]
 }

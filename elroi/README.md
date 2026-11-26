@@ -45,6 +45,22 @@ Vertical 9:16 · 1080×1920 · 30 fps · H.264 · ≤ 60 s. Misma línea gráfic
 
 Fidelidad bíblica: Agar aparece como mujer egipcia con manto y túnica sencillos, en el desierto y junto a la fuente (Gn 16:7). No se representa a Dios ni al ángel con figura humana: su presencia se sugiere con luz. No se añaden diálogos.
 
+## Narración seleccionada
+
+Se recibieron dos tomas del mismo guion. **Elegida: `voz/grabacion_A_v1.m4a` (VIRTUOSAS_03_v1)**, sin mezclar fragmentos de la otra.
+
+| | Toma A (v1) ✔ | Toma B |
+|---|---|---|
+| Duración hasta el final de la voz | 57,6 s | 63,5 s |
+| Variación melódica (p10–p90) | **6,6 semitonos** | 5,8 semitonos |
+| Rango medio por frase | **5,8 st** | 4,9 st |
+| Dicción en palabras clave | «Génesis 16», «Agar», «te salió», «Nadie sale a buscarla» claras | «Genes16… a Gar», «te salí», «Nadie sale» atropellado |
+| «El-Roi» | se entiende algo menos | más claro |
+| Pausas totales | 10,5 s (medidas) | 13,4 s (algunas largas) |
+
+La toma A es más expresiva y articulada y cabe en 60 s sin recortar pausas con intención. Solo se acortó la pausa de 1,8 s después de «Pero Dios sí» a ~0,9 s.
+Voz procesada: `voz/voz_procesada.wav` (48 kHz, 24 bit, −16 LUFS, sin música). En el video la voz queda entre 14 y 20 dB por encima de la música.
+
 ## Flujo con la voz de la narradora
 
 1. Copia la grabación a `voz/narracion.m4a` (u otro formato de audio).

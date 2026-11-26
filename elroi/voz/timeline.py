@@ -34,9 +34,15 @@ def provisional(rate=3.3, lead=0.35):
 
 def real():
     m = json.load(open('voz/medidas.json'))   # {"lines": {id: [start, end]}, "cues": {name: t}} en tiempo original
-    off = json.load(open('voz/offset.json'))['offset']   # recorte inicial aplicado por process_voice.py
-    lines = [{'id': lid, 'text': txt, 'start': round(m['lines'][lid][0] - off, 3), 'end': round(m['lines'][lid][1] - off, 3)} for lid, txt, _ in SCRIPT]
-    return lines, {k: round(v - off, 3) for k, v in m['cues'].items()}
+    keep = json.load(open('voz/offset.json'))['keep']   # tramos conservados por process_voice.py
+    def to_new(t):
+        acc = 0.0
+        for a, b in keep:
+            if t <= b: return round(acc + max(0.0, t - a), 3)
+            acc += b - a
+        return round(acc, 3)
+    lines = [{'id': lid, 'text': txt, 'start': to_new(m['lines'][lid][0]), 'end': to_new(m['lines'][lid][1])} for lid, txt, _ in SCRIPT]
+    return lines, {k: to_new(v) for k, v in m['cues'].items()}
 
 mode = sys.argv[1] if len(sys.argv) > 1 else 'provisional'
 lines, cues = provisional() if mode == 'provisional' else real()
