@@ -1,7 +1,7 @@
 import React from 'react';
 import {Easing, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {Bust, PROTA, AMIGA1, AMIGA2} from './char';
-import {C, CL, Draw, ease, F, Full, Lined, Mark, Reveal, Scribble, spr, Stamp, vs, ve, Words, Write} from './lib';
+import {C, CL, Draw, ease, F, Full, Lined, Mark, Reveal, Scribble, spr, Stamp, vc, vs, Words, Write} from './lib';
 import {Box, Frame, PauseIcon, Plate, Room, Sprig, Teacup} from './props';
 
 type P = {from: number};
@@ -71,11 +71,11 @@ export const Hook: React.FC<P> = ({from}) => {
         </div>
       </div>
       <svg width={1080} height={1920} style={{...abs, inset: 0}}>
-        <Draw d="M700 1080 C 720 1150, 640 1180, 560 1200" start={48} dur={12} sw={5} />
-        <Draw d="M548 1188 L560 1200 L548 1214" start={58} dur={4} sw={5} />
+        <Draw d="M700 1080 C 720 1150, 640 1180, 560 1200" start={34} dur={10} sw={5} />
+        <Draw d="M548 1188 L560 1200 L548 1214" start={44} dur={4} sw={5} />
       </svg>
       <div style={{...abs, left: 680, top: 1010, fontFamily: F.hand, fontSize: 64, color: C.plum}}>
-        <Write d={50} dur={14}>un clavo vacío</Write>
+        <Write d={38} dur={14}>un clavo vacío</Write>
       </div>
     </Full>
   );
@@ -88,7 +88,8 @@ export const RoomScene: React.FC<P> = ({from}) => {
   const k = interpolate(z, [0, 1], [2.55, 1.0]) + ease(f, 18, 90, 0, 0.04, Easing.linear);
   const ox = interpolate(z, [0, 1], [540 - 700 * 2.55, 540 - 540 * k]);
   const oy = interpolate(z, [0, 1], [1230 - 520 * 2.55, 960 - 960 * k]);
-  const a2 = vs('a2') - from;
+  const n = vc('a2_ni') - from;
+  const cu = vc('a2_cuadro') - from;
   return (
     <Full style={{background: C.wall}}>
       <div style={{...abs, inset: 0, transformOrigin: '0 0', transform: `translate(${ox}px, ${oy}px) scale(${k})`}}>
@@ -96,15 +97,15 @@ export const RoomScene: React.FC<P> = ({from}) => {
       </div>
       <div style={T(120, {textAlign: 'right', right: 70})}>
         <div style={{...H, fontSize: 118}}>
-          <Reveal d={a2 + 22}>ni un</Reveal>{' '}
-          <Reveal d={a2 + 26}>
-            <Mark d={a2 + 36}>
+          <Reveal d={n - 3}>ni un</Reveal>{' '}
+          <Reveal d={cu - 3}>
+            <Mark d={cu + 4}>
               <i style={{color: C.plum}}>cuadro.</i>
             </Mark>
           </Reveal>
         </div>
       </div>
-      <Scribble w={330} h={380} d={a2 + 40} dur={16} sw={7} style={{left: 0, top: 1090}} />
+      <Scribble w={330} h={380} d={cu + 2} dur={16} sw={7} style={{left: 0, top: 1090}} />
     </Full>
   );
 };
@@ -157,9 +158,9 @@ export const Face: React.FC<P> = ({from}) => {
           <Write d={d} dur={22}>cuando llegue él…</Write>
         </div>
         <div style={{...H, fontSize: 92, marginTop: 30}}>
-          <Words text="ahí sí empieza" d={d + 30} />{' '}
-          <Reveal d={d + 38}>
-            <Mark d={d + 44}>
+          <Words text="ahí sí empieza" d={vc('b2_ahi') - from - 2} />{' '}
+          <Reveal d={vc('b2_todo') - from - 3}>
+            <Mark d={vc('b2_todo') - from + 3}>
               <i>todo.</i>
             </Mark>
           </Reveal>
@@ -242,14 +243,14 @@ export const Vajilla: React.FC<P> = ({from}) => {
         <circle cx={520} cy={1220} r={12} fill={C.gold} />
         <circle cx={560} cy={1220} r={12} fill={C.gold} />
       </svg>
-      <Sticky text="no tocar" d={d + 34} x={560} y={1500} rot={7} />
+      <Sticky text="no tocar" d={vc('c1_guardada') - from + 8} x={560} y={1500} rot={7} />
       <div style={T(200)}>
         <div style={{...H, fontSize: 104}}>
           <Words text="La vajilla bonita," d={d} />
         </div>
         <div style={{...H, fontSize: 150, fontStyle: 'italic', color: C.plum, marginTop: 6}}>
-          <Reveal d={d + 28}>
-            <Mark d={d + 34}>guardada.</Mark>
+          <Reveal d={vc('c1_guardada') - from - 3}>
+            <Mark d={vc('c1_guardada') - from + 4}>guardada.</Mark>
           </Reveal>
         </div>
       </div>
@@ -297,13 +298,13 @@ export const Viaje: React.FC<P> = ({from}) => {
           <path d="M215 -20 L270 0 L215 20 L228 0Z" fill={C.paper} />
         </g>
       </svg>
-      <Sticky text="después" d={d + 22} x={600} y={560} rot={8} w={360} />
+      <Sticky text="después" d={vc('c2_despues') - from + 8} x={600} y={560} rot={8} w={360} />
       <div style={T(220)}>
         <div style={{...H, fontSize: 108}}>
           <Words text="El viaje," d={d} />
         </div>
         <div style={{...H, fontSize: 108, fontStyle: 'italic', color: C.plum}}>
-          <Words text="para después." d={d + 14} />
+          <Words text="para después." d={vc('c2_despues') - from - 3} />
         </div>
       </div>
     </Full>
@@ -314,10 +315,11 @@ export const Viaje: React.FC<P> = ({from}) => {
 export const Caja: React.FC<P> = ({from}) => {
   const f = useCurrentFrame();
   const d = vs('c3') - from;
-  const close = ease(f, d + 30, d + 42, 0, 1, Easing.in(Easing.cubic));
-  const tape = ease(f, d + 42, d + 52);
+  const cj = vc('c3_caja') - from;
+  const close = ease(f, cj + 2, cj + 14, 0, 1, Easing.in(Easing.cubic));
+  const tape = ease(f, cj + 14, cj + 24);
   const drop = (i: number) => ease(f, d + 2 + i * 6, d + 14 + i * 6, 0, 1, Easing.in(Easing.quad));
-  const shake = f > d + 42 && f < d + 48 ? Math.sin(f * 3) * 6 : 0;
+  const shake = f > cj + 14 && f < cj + 20 ? Math.sin(f * 3) * 6 : 0;
   return (
     <Full style={{background: C.blush}}>
       <svg width={1080} height={1920} style={{...abs, inset: 0}}>
@@ -346,8 +348,8 @@ export const Caja: React.FC<P> = ({from}) => {
           <Words text="Tus sueños…" d={d} />
         </div>
         <div style={{...H, fontSize: 132, fontStyle: 'italic', color: C.plum}}>
-          <Reveal d={d + 28}>
-            <Mark d={d + 34}>en una caja.</Mark>
+          <Reveal d={cj - 3}>
+            <Mark d={cj + 6}>en una caja.</Mark>
           </Reveal>
         </div>
       </div>
@@ -359,7 +361,7 @@ export const Caja: React.FC<P> = ({from}) => {
 export const Pausa: React.FC<P> = ({from}) => {
   const f = useCurrentFrame();
   const d = vs('d1') - from;
-  const freeze = ve('d1') - from - 16;
+  const freeze = vc('d1_pausa') - from + 3;
   const ff = Math.min(f, freeze);
   const gray = ease(f, freeze, freeze + 8);
   const k = 1.0 + ff * 0.0012;
@@ -375,7 +377,7 @@ export const Pausa: React.FC<P> = ({from}) => {
           <Words text="Sin darte cuenta," d={d + 2} />
         </div>
         <div style={{...H, fontSize: 92, fontStyle: 'italic', color: C.plum}}>
-          <Words text="pusiste tu vida…" d={d + 24} />
+          <Words text="pusiste tu vida…" d={vc('d1_pusiste') - from - 2} />
         </div>
       </div>
       <svg width={1080} height={1920} style={{...abs, inset: 0}}>
@@ -400,7 +402,8 @@ export const Pausa: React.FC<P> = ({from}) => {
 export const Dios: React.FC<P> = ({from}) => {
   const f = useCurrentFrame();
   const d = vs('e1') - from;
-  const morph = ease(f, d + 14, d + 24, 0, 1, Easing.inOut(Easing.cubic));
+  const no = vc('e1_no') - from;
+  const morph = ease(f, no, no + 10, 0, 1, Easing.inOut(Easing.cubic));
   const k = interpolate(f, [0, 50], [1.08, 1], CL);
   return (
     <Full style={{background: `radial-gradient(circle at 50% 62%, #75507D 0%, ${C.plum} 45%, #432A49 100%)`}}>
@@ -419,8 +422,8 @@ export const Dios: React.FC<P> = ({from}) => {
           <Reveal d={d}>Pero</Reveal>
         </div>
         <div style={{...H, color: C.paper, fontSize: 250, marginTop: 10}}>
-          <Reveal d={d + 5}>Dios</Reveal>{' '}
-          <Reveal d={d + 12}>
+          <Reveal d={vc('e1_dios') - from - 3}>Dios</Reveal>{' '}
+          <Reveal d={no - 3}>
             <i style={{color: C.blush}}>no.</i>
           </Reveal>
         </div>
@@ -469,18 +472,18 @@ export const Biblia: React.FC<P> = ({from}) => {
           <Words text="«…y vosotros estáis" d={d + 6} stagger={2} />
           <br />
           <Reveal d={d + 16}>
-            <Mark d={d + 52} dur={18} h={0.5}>
+            <Mark d={vc('f1_completa') - from - 12} dur={18} h={0.5}>
               completos en él…»
             </Mark>
           </Reveal>
         </div>
       </div>
       <svg width={1080} height={1920} style={{...abs, inset: 0}}>
-        <Draw d="M780 1260 C 820 1200, 800 1150, 760 1120" start={d + 64} dur={10} sw={6} />
-        <Draw d="M742 1140 L760 1120 L784 1132" start={d + 72} dur={4} sw={6} />
+        <Draw d="M780 1260 C 820 1200, 800 1150, 760 1120" start={vc('f1_completa') - from + 4} dur={10} sw={6} />
+        <Draw d="M742 1140 L760 1120 L784 1132" start={vc('f1_completa') - from + 12} dur={4} sw={6} />
       </svg>
       <div style={{...abs, left: 560, top: 1270, fontFamily: F.hand, fontWeight: 700, fontSize: 76, color: C.plum, transform: 'rotate(-4deg)'}}>
-        <Write d={d + 66} dur={14}>¡eso es para ti!</Write>
+        <Write d={vc('f1_completa') - from + 6} dur={14}>¡eso es para ti!</Write>
       </div>
     </Full>
   );
@@ -575,12 +578,12 @@ export const Deseo: React.FC<P> = ({from}) => {
           <Words text="Desear casarte" d={d} />
         </div>
         <div style={{...H, fontSize: 116, marginTop: 6}}>
-          <Reveal d={d + 12}>es</Reveal>{' '}
+          <Reveal d={d + 14}>es</Reveal>{' '}
           <span style={{position: 'relative', display: 'inline-block'}}>
-            <Reveal d={d + 16}>
+            <Reveal d={d + 18}>
               <i style={{color: C.plum}}>bueno.</i>
             </Reveal>
-            <Scribble w={380} h={170} d={d + 26} sw={6} style={{left: -22, top: -8}} />
+            <Scribble w={380} h={170} d={d + 24} sw={6} style={{left: -22, top: -8}} />
           </span>
         </div>
       </div>
@@ -593,8 +596,9 @@ export const Proposito: React.FC<P> = ({from}) => {
   const f = useCurrentFrame();
   const d = vs('g2') - from;
   const g = vs('g3') - from;
-  const away = ease(f, d + 34, d + 52, 0, 1, Easing.in(Easing.cubic));
-  const rise = spr(f, d + 40, 14, 90);
+  const bo = vc('g2_boda') - from;
+  const away = ease(f, bo - 10, bo + 8, 0, 1, Easing.in(Easing.cubic));
+  const rise = spr(f, bo - 4, 14, 90);
   const swap = ease(f, g - 4, g + 2);
   const glow = ease(f, g, g + 16);
   return (
@@ -621,9 +625,9 @@ export const Proposito: React.FC<P> = ({from}) => {
           </Reveal>
         </div>
         <div style={{fontFamily: F.sans, fontSize: 56, color: C.ink, marginTop: 30, lineHeight: 1.3}}>
-          <Words text="no está esperando" d={d + 22} stagger={2} />
+          <Words text="no está esperando" d={vc('g2_noesta') - from - 2} stagger={2} />
           <br />
-          <Words text="una boda." d={d + 44} stagger={3} />
+          <Words text="una boda." d={bo - 2} stagger={3} />
         </div>
       </div>
       <div style={{...abs, left: 0, right: 0, top: 330, textAlign: 'center'}}>
@@ -642,8 +646,9 @@ export const Proposito: React.FC<P> = ({from}) => {
 export const Abre: React.FC<P> = ({from}) => {
   const f = useCurrentFrame();
   const d = vs('h1') - from;
-  const op = spr(f, d + 16, 9, 170);
-  const pop = (i: number) => spr(f, d + 20 + i * 4, 10, 140);
+  const cs = vc('h1_cajas') - from;
+  const op = spr(f, cs + 2, 9, 170);
+  const pop = (i: number) => spr(f, cs + 6 + i * 4, 10, 140);
   return (
     <Full style={{background: C.blush}}>
       <svg width={1080} height={1920} style={{...abs, inset: 0}}>
@@ -678,9 +683,9 @@ export const Abre: React.FC<P> = ({from}) => {
           <Words text="Así que" d={d} />
         </div>
         <div style={{...H, fontSize: 160, color: C.plum}}>
-          <Reveal d={d + 8}>abre</Reveal>{' '}
-          <Reveal d={d + 13}>
-            <Mark d={d + 20}>
+          <Reveal d={vc('h1_abre') - from - 3}>abre</Reveal>{' '}
+          <Reveal d={cs - 3}>
+            <Mark d={cs + 4}>
               <i>esas cajas.</i>
             </Mark>
           </Reveal>
@@ -749,15 +754,15 @@ export const Taza: React.FC<P> = ({from}) => {
         {steam(470, 0)}
         {steam(560, 14)}
         {steam(640, 27)}
-        <Sparkle x={250} y={1060} d={d + 18} />
-        <Sparkle x={860} y={980} d={d + 22} s={0.7} />
+        <Sparkle x={250} y={1060} d={d + 12} />
+        <Sparkle x={860} y={980} d={d + 16} s={0.7} />
       </svg>
       <div style={T(230)}>
         <div style={{...H, fontSize: 120}}>
           <Words text="Usa la taza" d={d} />
         </div>
         <div style={{fontFamily: F.script, fontSize: 210, color: C.plum, lineHeight: 1, marginTop: 10}}>
-          <Write d={d + 12} dur={16}>bonita.</Write>
+          <Write d={vc('h3_bonita') - from - 3} dur={12}>bonita.</Write>
         </div>
       </div>
     </Full>
@@ -833,13 +838,13 @@ export const Chat: React.FC<P> = ({from}) => {
             </div>
             <div style={{fontFamily: F.sans, fontWeight: 600, fontSize: 36, color: C.brown}}>Amigas</div>
           </div>
-          <Bubble d={d - 2} out>
+          <Bubble d={d - 6} out>
             ¿Cafecito en mi casa hoy?
           </Bubble>
-          <Bubble d={d + 16}>¡Voy!</Bubble>
-          <Bubble d={d + 26}>¡Yo llevo el pan dulce!</Bubble>
+          <Bubble d={d + 8}>¡Voy!</Bubble>
+          <Bubble d={d + 16}>¡Yo llevo el pan dulce!</Bubble>
           <div style={{display: 'flex', justifyContent: 'flex-end', marginTop: 16}}>
-            <svg width={70} height={64} style={{transform: `scale(${spr(f, d + 36, 8, 220)})`}}>
+            <svg width={70} height={64} style={{transform: `scale(${spr(f, d + 24, 8, 220)})`}}>
               <path d="M35 60 C10 42 2 28 2 18 C2 8 10 2 19 2 C27 2 32 7 35 12 C38 7 43 2 51 2 C60 2 68 8 68 18 C68 28 60 42 35 60Z" fill="#D98BA5" />
             </svg>
           </div>
@@ -881,8 +886,8 @@ export const Final: React.FC<P> = ({from}) => {
             <Words text="Tu vida" d={a} />
           </div>
           <div style={{...H, fontSize: 112, fontStyle: 'italic', color: C.plum}}>
-            <Reveal d={a + 8}>
-              <Mark d={a + 26} dur={16}>no está en pausa.</Mark>
+            <Reveal d={vc('i1_noesta') - from - 4}>
+              <Mark d={vc('i1_noesta') - from + 6} dur={16}>no está en pausa.</Mark>
             </Reveal>
           </div>
         </div>
@@ -891,9 +896,9 @@ export const Final: React.FC<P> = ({from}) => {
             <Words text="Una vida plena" d={b} stagger={2} />
           </div>
           <div style={{...H, fontSize: 84, color: C.plum}}>
-            <Words text="en Cristo," d={b + 8} />{' '}
+            <Words text="en Cristo," d={vc('i2_cristo') - from - 3} />{' '}
             <span style={{fontFamily: F.script, fontSize: 190, lineHeight: 0.6, position: 'relative', top: 22}}>
-              <Write d={b + 24} dur={14}>hoy.</Write>
+              <Write d={vc('i2_hoy') - from - 3} dur={14}>hoy.</Write>
             </span>
           </div>
         </div>

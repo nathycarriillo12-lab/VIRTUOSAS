@@ -1,137 +1,159 @@
 {
- "duration": 46.802,
+ "duration": 46.39,
  "lines": [
   {
    "id": "a1",
-   "text": "Llevas tres años en ese departamento...",
-   "start": 0.35,
-   "end": 2.913
+   "text": "Llevas tres años en ese departamento…",
+   "start": 0.29,
+   "end": 2.5
   },
   {
    "id": "a2",
    "text": "y todavía no has colgado ni un cuadro.",
-   "start": 3.033,
-   "end": 5.246
+   "start": 2.64,
+   "end": 5.08
   },
   {
    "id": "b1",
    "text": "¿Para qué, si es temporal?",
-   "start": 5.696,
-   "end": 7.062
+   "start": 5.61,
+   "end": 7.05
   },
   {
    "id": "b2",
    "text": "Cuando llegue él, ahí sí empieza todo.",
-   "start": 7.362,
-   "end": 9.575
+   "start": 7.4,
+   "end": 9.74
   },
   {
    "id": "c1",
    "text": "La vajilla bonita, guardada.",
-   "start": 10.025,
-   "end": 11.84
+   "start": 10.23,
+   "end": 12.06
   },
   {
    "id": "c2",
    "text": "El viaje, para después.",
-   "start": 12.02,
-   "end": 13.478
+   "start": 12.56,
+   "end": 14.25
   },
   {
    "id": "c3",
-   "text": "Tus sueños... en una caja.",
-   "start": 13.658,
-   "end": 15.184
+   "text": "Tus sueños… en una caja.",
+   "start": 14.68,
+   "end": 16.28
   },
   {
    "id": "d1",
    "text": "Sin darte cuenta, pusiste tu vida en pausa.",
-   "start": 15.634,
-   "end": 18.178
+   "start": 16.74,
+   "end": 19.06
   },
   {
    "id": "e1",
    "text": "Pero Dios no.",
-   "start": 19.178,
-   "end": 20.089
+   "start": 19.5,
+   "end": 20.44
   },
   {
    "id": "f1",
    "text": "Su Palabra dice que en Cristo ya estás completa.",
-   "start": 20.789,
-   "end": 23.646
+   "start": 21.07,
+   "end": 24.21
   },
   {
    "id": "f2",
    "text": "No a medias.",
-   "start": 23.896,
-   "end": 24.743
+   "start": 24.56,
+   "end": 25.56
   },
   {
    "id": "f3",
    "text": "No casi.",
-   "start": 24.863,
-   "end": 25.672
+   "start": 25.81,
+   "end": 26.49
   },
   {
    "id": "f4",
    "text": "Completa.",
-   "start": 25.852,
-   "end": 26.562
+   "start": 26.92,
+   "end": 27.75
   },
   {
    "id": "g1",
    "text": "Desear casarte es bueno.",
-   "start": 27.162,
-   "end": 28.807
+   "start": 28.26,
+   "end": 29.5
   },
   {
    "id": "g2",
    "text": "Pero tu propósito no está esperando una boda.",
-   "start": 29.027,
-   "end": 31.784
+   "start": 29.73,
+   "end": 32.25
   },
   {
    "id": "g3",
    "text": "Ya empezó.",
-   "start": 31.934,
-   "end": 32.786
+   "start": 32.6,
+   "end": 33.21
   },
   {
    "id": "h1",
    "text": "Así que abre esas cajas.",
-   "start": 33.386,
-   "end": 34.955
+   "start": 33.67,
+   "end": 35.09
   },
   {
    "id": "h2",
    "text": "Cuelga el cuadro.",
-   "start": 35.075,
-   "end": 36.053
+   "start": 35.55,
+   "end": 36.42
   },
   {
    "id": "h3",
-   "text": "Usa la taza bonita...",
-   "start": 36.174,
-   "end": 37.573
+   "text": "Usa la taza bonita…",
+   "start": 36.73,
+   "end": 37.82
   },
   {
    "id": "h4",
    "text": "y llama a tus amigas.",
-   "start": 37.673,
-   "end": 39.132
+   "start": 37.86,
+   "end": 38.92
   },
   {
    "id": "i1",
    "text": "Tu vida no está en pausa.",
-   "start": 39.732,
-   "end": 41.404
+   "start": 39.32,
+   "end": 40.52
   },
   {
    "id": "i2",
    "text": "Una vida plena en Cristo, hoy.",
-   "start": 41.754,
-   "end": 43.602
+   "start": 41.12,
+   "end": 43.09
   }
- ]
+ ],
+ "cues": {
+  "a2_ni": 4.18,
+  "a2_cuadro": 4.5,
+  "b2_ahi": 8.52,
+  "b2_todo": 9.23,
+  "c1_guardada": 11.38,
+  "c2_despues": 13.39,
+  "c3_caja": 15.38,
+  "d1_pusiste": 17.68,
+  "d1_pausa": 18.43,
+  "e1_dios": 19.76,
+  "e1_no": 20.1,
+  "f1_completa": 23.58,
+  "g2_noesta": 30.6,
+  "g2_boda": 31.53,
+  "h1_abre": 34.03,
+  "h1_cajas": 34.33,
+  "h3_bonita": 37.23,
+  "i1_noesta": 39.76,
+  "i2_cristo": 42.18,
+  "i2_hoy": 42.7
+ }
 }

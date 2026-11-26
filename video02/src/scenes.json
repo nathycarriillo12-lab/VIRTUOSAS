@@ -1,101 +1,101 @@
 {
  "fps": 30,
- "total": 1404,
+ "total": 1392,
  "scenes": [
   {
    "name": "hook",
    "from": 0,
-   "dur": 88
+   "dur": 76
   },
   {
    "name": "room",
-   "from": 88,
-   "dur": 80
+   "from": 76,
+   "dur": 89
   },
   {
    "name": "temporal",
-   "from": 168,
-   "dur": 51
+   "from": 165,
+   "dur": 56
   },
   {
    "name": "face",
-   "from": 219,
-   "dur": 79
+   "from": 221,
+   "dur": 83
   },
   {
    "name": "vajilla",
-   "from": 298,
-   "dur": 60
+   "from": 304,
+   "dur": 70
   },
   {
    "name": "viaje",
-   "from": 358,
-   "dur": 49
+   "from": 374,
+   "dur": 64
   },
   {
    "name": "caja",
-   "from": 407,
-   "dur": 60
+   "from": 438,
+   "dur": 62
   },
   {
    "name": "pausa",
-   "from": 467,
-   "dur": 108
+   "from": 500,
+   "dur": 85
   },
   {
    "name": "dios",
-   "from": 575,
-   "dur": 47
+   "from": 585,
+   "dur": 46
   },
   {
    "name": "biblia",
-   "from": 622,
-   "dur": 93
+   "from": 631,
+   "dur": 104
   },
   {
    "name": "completa",
-   "from": 715,
-   "dur": 97
+   "from": 735,
+   "dur": 110
   },
   {
    "name": "deseo",
-   "from": 812,
-   "dur": 57
-  },
-  {
-   "name": "proposito",
-   "from": 869,
-   "dur": 130
-  },
-  {
-   "name": "abre",
-   "from": 999,
-   "dur": 52
-  },
-  {
-   "name": "cuadro",
-   "from": 1051,
-   "dur": 33
-  },
-  {
-   "name": "taza",
-   "from": 1084,
+   "from": 845,
    "dur": 45
   },
   {
+   "name": "proposito",
+   "from": 890,
+   "dur": 118
+  },
+  {
+   "name": "abre",
+   "from": 1008,
+   "dur": 57
+  },
+  {
+   "name": "cuadro",
+   "from": 1065,
+   "dur": 35
+  },
+  {
+   "name": "taza",
+   "from": 1100,
+   "dur": 34
+  },
+  {
    "name": "chat",
-   "from": 1129,
-   "dur": 60
+   "from": 1134,
+   "dur": 43
   },
   {
    "name": "final",
-   "from": 1189,
-   "dur": 133
+   "from": 1177,
+   "dur": 129
   },
   {
    "name": "logo",
-   "from": 1322,
-   "dur": 82
+   "from": 1306,
+   "dur": 86
   }
  ]
 }

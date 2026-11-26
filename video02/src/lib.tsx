@@ -35,6 +35,8 @@ for (const l of timeline.lines) L[l.id] = l;
 /** Fotograma absoluto en que empieza / termina una frase de la voz en off */
 export const vs = (id: string) => Math.round(L[id].start * FPS);
 export const ve = (id: string) => Math.round(L[id].end * FPS);
+/** Fotograma absoluto de una palabra clave de la narración (ver voz/process_voice.py) */
+export const vc = (k: string) => Math.round((timeline as unknown as {cues: Record<string, number>}).cues[k] * FPS);
 
 export const CL = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 export const ease = (
