@@ -10,9 +10,15 @@ export type Look = {
   skinShade: string;
   hair: string;
   hairHi: string;
-  style: 'long' | 'curly' | 'bun' | 'veil';
+  style: 'long' | 'curly' | 'bun' | 'veil' | 'short' | 'paul';
   veil?: string;
   veilShade?: string;
+  /** rasgos masculinos: cejas más gruesas, sin rubor ni pestañas */
+  male?: boolean;
+  beard?: string;
+  glasses?: boolean;
+  skirt?: string;
+  shoes?: string;
   sweater: string;
   sweaterShade: string;
   pants: string;
@@ -77,7 +83,9 @@ export type Mood = 'neutral' | 'pensive' | 'soft' | 'smile' | 'laugh';
 const INK = '#2B1E26';
 const LIP = '#A0505F';
 
-const HairBack: React.FC<{l: Look}> = ({l}) => {
+export const HairBack: React.FC<{l: Look}> = ({l}) => {
+  if (l.style === 'short' || l.style === 'paul')
+    return <path d="M-104 -20 C-112 -140 112 -140 104 -20 C104 20 96 50 90 60 L-90 60 C-96 50 -104 20 -104 -20Z" fill={l.hair} />;
   if (l.style === 'veil')
     return (
       <path
@@ -112,6 +120,18 @@ const HairBack: React.FC<{l: Look}> = ({l}) => {
 };
 
 const HairFront: React.FC<{l: Look}> = ({l}) => {
+  if (l.style === 'short')
+    return (
+      <path d="M-102 -10 C-110 -110 -50 -140 6 -134 C70 -130 112 -100 102 -10 C92 -70 60 -92 20 -96 C-10 -84 -60 -84 -102 -10Z" fill={l.hair} />
+    );
+  if (l.style === 'paul')
+    return (
+      <g fill={l.hair}>
+        <path d="M-102 10 C-108 -50 -96 -86 -72 -100 C-80 -70 -88 -30 -90 14Z" />
+        <path d="M102 10 C108 -50 96 -86 72 -100 C80 -70 88 -30 90 14Z" />
+        <path d="M-46 -112 C-20 -120 20 -120 46 -112 C20 -114 -20 -114 -46 -112Z" opacity={0.7} />
+      </g>
+    );
   if (l.style === 'veil')
     return (
       <g>
@@ -187,7 +207,7 @@ export const Head: React.FC<{
             <circle cx={look[0] + 3} cy={look[1] - 4} r={2.8} fill="#fff" />
           </g>
           <path d="M-16 -6 Q0 -16 16 -6" stroke={INK} strokeWidth={4.5} fill="none" strokeLinecap="round" />
-          <path d={x < 0 ? 'M-16 -6 L-21 -10' : 'M16 -6 L21 -10'} stroke={INK} strokeWidth={3.5} strokeLinecap="round" />
+          {l.male ? null : <path d={x < 0 ? 'M-16 -6 L-21 -10' : 'M16 -6 L21 -10'} stroke={INK} strokeWidth={3.5} strokeLinecap="round" />}
         </>
       )}
     </g>
@@ -213,15 +233,34 @@ export const Head: React.FC<{
         fill={l.skin}
       />
       <path d="M-98 -20 C-96 58 -52 126 0 129 C-40 118 -78 70 -86 -10Z" fill={l.skinShade} opacity={0.35} />
-      <ellipse cx={-60} cy={44} rx={20} ry={12} fill="#E9919A" opacity={0.33} />
-      <ellipse cx={60} cy={44} rx={20} ry={12} fill="#E9919A" opacity={0.33} />
+      {l.male ? null : (
+        <>
+          <ellipse cx={-60} cy={44} rx={20} ry={12} fill="#E9919A" opacity={0.33} />
+          <ellipse cx={60} cy={44} rx={20} ry={12} fill="#E9919A" opacity={0.33} />
+        </>
+      )}
       {eye(-42)}
       {eye(42)}
-      <path d={brow[0]} stroke={l.hair} strokeWidth={6} fill="none" strokeLinecap="round" />
-      <path d={brow[1]} stroke={l.hair} strokeWidth={6} fill="none" strokeLinecap="round" />
+      <path d={brow[0]} stroke={l.beard ?? l.hair} strokeWidth={l.male ? 9 : 6} fill="none" strokeLinecap="round" />
+      <path d={brow[1]} stroke={l.beard ?? l.hair} strokeWidth={l.male ? 9 : 6} fill="none" strokeLinecap="round" />
       <path d="M4 18 Q12 38 -2 44" stroke={l.skinShade} strokeWidth={4} fill="none" strokeLinecap="round" />
       {mouth}
+      {l.beard ? (
+        <g>
+          <path d="M-96 0 C-96 70 -60 150 0 158 C60 150 96 70 96 0 C86 40 70 70 40 82 C20 70 -20 70 -40 82 C-70 70 -86 40 -96 0Z" fill={l.beard} />
+          <path d="M-34 64 C-20 54 20 54 34 64 C20 62 -20 62 -34 64Z" fill={l.beard} />
+          <path d="M-30 62 Q0 52 30 62" stroke={l.beard} strokeWidth={10} fill="none" strokeLinecap="round" />
+          <path d="M-12 92 Q0 96 12 92" stroke="#8E5A5E" strokeWidth={4} fill="none" strokeLinecap="round" />
+        </g>
+      ) : null}
       <HairFront l={l} />
+      {l.glasses ? (
+        <g stroke="#7A6470" strokeWidth={4} fill="none">
+          <rect x={-70} y={-12} width={52} height={40} rx={16} />
+          <rect x={18} y={-12} width={52} height={40} rx={16} />
+          <path d="M-18 4 Q0 -4 18 4" />
+        </g>
+      ) : null}
       {l.earrings ? (
         <g stroke="#C99A55" strokeWidth={4} fill="none">
           <circle cx={-97} cy={78} r={9} />
@@ -283,7 +322,9 @@ export const Seated: React.FC<{
   tilt?: number;
   /** 0 = postura normal · 1 = hombros encogidos y cabeza hundida (desánimo) */
   shrug?: number;
-}> = ({l, f, mood = 'neutral', look, seed = 0, mug = '#FFFCFA', tilt = 0, shrug = 0}) => {
+  /** qué sostiene: taza (por defecto) o Biblia abierta sobre las piernas */
+  hold?: 'mug' | 'bible';
+}> = ({l, f, mood = 'neutral', look, seed = 0, mug = '#FFFCFA', tilt = 0, shrug = 0, hold = 'mug'}) => {
   const br = 1 + 0.008 * Math.sin((f + seed) / 20);
   const sh = 22 * shrug;
   return (
@@ -316,12 +357,26 @@ export const Seated: React.FC<{
           </g>
         ) : null}
         {/* brazos */}
-        <path d={`M-145 ${225 - sh} C-182 ${300 - sh} -186 380 -150 440 C-120 480 -80 490 -42 478`} stroke={l.sweater} strokeWidth={70} fill="none" strokeLinecap="round" />
-        <path d={`M145 ${225 - sh} C182 ${300 - sh} 186 380 150 440 C120 480 80 490 42 478`} stroke={l.sweater} strokeWidth={70} fill="none" strokeLinecap="round" />
+        <path d={hold === 'bible' ? `M-145 ${225 - sh} C-182 ${300 - sh} -200 420 -205 520` : `M-145 ${225 - sh} C-182 ${300 - sh} -186 380 -150 440 C-120 480 -80 490 -42 478`} stroke={l.sweater} strokeWidth={70} fill="none" strokeLinecap="round" />
+        <path d={hold === 'bible' ? `M145 ${225 - sh} C182 ${300 - sh} 186 420 150 500 C130 530 110 540 95 545` : `M145 ${225 - sh} C182 ${300 - sh} 186 380 150 440 C120 480 80 490 42 478`} stroke={l.sweater} strokeWidth={70} fill="none" strokeLinecap="round" />
         <path d="M-160 300 C-170 360 -165 400 -146 432" stroke={l.sweaterShade} strokeWidth={6} fill="none" strokeLinecap="round" />
         <path d="M160 300 C170 360 165 400 146 432" stroke={l.sweaterShade} strokeWidth={6} fill="none" strokeLinecap="round" />
+        {hold === 'bible' ? (
+          <g transform="translate(0 545)">
+            <path d="M-190 -40 Q-100 -64 0 -38 L0 50 Q-100 26 -190 50Z" fill="#FBF5EA" stroke="#E2D6C6" strokeWidth={3} />
+            <path d="M190 -40 Q100 -64 0 -38 L0 50 Q100 26 190 50Z" fill="#F7EFE2" stroke="#E2D6C6" strokeWidth={3} />
+            <path d="M-194 50 Q-100 30 0 56 Q100 30 194 50 L194 62 Q100 42 0 68 Q-100 42 -194 62Z" fill={C_PLUM} />
+            {[-150, -120, -90, -60].map((x, i) => (
+              <path key={i} d={`M${x} ${-30 + i * 2} Q${x + 60} ${-40 + i * 2} ${x + 120} ${-24 + i * 2}`} stroke="#DCCFBF" strokeWidth={5} fill="none" opacity={0.8} transform={`translate(0 ${i * 14})`} />
+            ))}
+            <rect x={-6} y={-36} width={8} height={110} fill={C_GOLD} />
+            <ellipse cx={95} cy={4} rx={34} ry={24} fill={l.skin} />
+            <path d="M70 -6 L118 -8 M68 6 L120 6 M72 18 L116 18" stroke={l.skinShade} strokeWidth={3} strokeLinecap="round" />
+            <ellipse cx={-205} cy={22} rx={24} ry={30} fill={l.skin} />
+          </g>
+        ) : null}
         {/* taza */}
-        <g transform="translate(0 452)">
+        <g transform="translate(0 452)" opacity={hold === 'mug' ? 1 : 0}>
           <path d="M44 -10 C80 -10 80 36 44 36" stroke={mug} strokeWidth={11} fill="none" />
           <path d="M-44 -34 L44 -34 L38 52 C36 62 28 66 18 66 L-18 66 C-28 66 -36 62 -38 52Z" fill={mug} />
           <path d="M-44 -34 L44 -34 L43 -20 L-43 -20Z" fill={C_RIM} />
@@ -338,6 +393,8 @@ export const Seated: React.FC<{
   );
 };
 const C_RIM = '#C9A7C5';
+const C_PLUM = '#5C3A63';
+const C_GOLD = '#D4AF7C';
 
 /** Figura de cuerpo entero con manto (Agar en el desierto). Mira a la derecha; back=true de espaldas. Origen en los pies. */
 export const Robed: React.FC<{f: number; l?: Look; walk?: boolean; back?: boolean}> = ({f, l = AGAR, walk = false, back = false}) => {
