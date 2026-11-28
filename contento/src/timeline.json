@@ -1,0 +1,156 @@
+{
+ "mode": "provisional",
+ "duration": 52.283,
+ "lines": [
+  {
+   "id": "a1",
+   "text": "Contentarte no es resignarte.",
+   "start": 0.35,
+   "end": 1.983
+  },
+  {
+   "id": "b1",
+   "text": "La resignación dice:",
+   "start": 2.533,
+   "end": 3.757
+  },
+  {
+   "id": "b2",
+   "text": "“Ya ni modo, esto es lo que me tocó”.",
+   "start": 4.007,
+   "end": 7.681
+  },
+  {
+   "id": "b3",
+   "text": "Se rinde por dentro.",
+   "start": 8.081,
+   "end": 9.713
+  },
+  {
+   "id": "c1",
+   "text": "El contentamiento dice:",
+   "start": 10.313,
+   "end": 11.538
+  },
+  {
+   "id": "c2",
+   "text": "“Aquí también Dios está obrando”.",
+   "start": 11.788,
+   "end": 13.829
+  },
+  {
+   "id": "d1",
+   "text": "Pablo lo escribió estando preso:",
+   "start": 14.429,
+   "end": 16.469
+  },
+  {
+   "id": "d2",
+   "text": "“He aprendido a contentarme, cualquiera que sea mi situación”.",
+   "start": 16.769,
+   "end": 20.443
+  },
+  {
+   "id": "e1",
+   "text": "No nació sabiendo.",
+   "start": 21.043,
+   "end": 22.267
+  },
+  {
+   "id": "e2",
+   "text": "Lo aprendió.",
+   "start": 22.567,
+   "end": 23.384
+  },
+  {
+   "id": "e3",
+   "text": "Y tú también puedes aprenderlo.",
+   "start": 23.734,
+   "end": 25.774
+  },
+  {
+   "id": "f1",
+   "text": "Agradece lo que hoy sí tienes.",
+   "start": 26.374,
+   "end": 28.823
+  },
+  {
+   "id": "f2",
+   "text": "Sirve donde hoy estás.",
+   "start": 29.223,
+   "end": 30.856
+  },
+  {
+   "id": "f3",
+   "text": "Y habla con Dios de aquello que hay en tu corazón, confiando en su voluntad.",
+   "start": 31.256,
+   "end": 37.379
+  },
+  {
+   "id": "g1",
+   "text": "Puedo seguir presentando mis anhelos delante de Dios",
+   "start": 37.979,
+   "end": 41.244
+  },
+  {
+   "id": "g2",
+   "text": "y descansar en su voluntad, aun cuando no comprenda sus tiempos.",
+   "start": 41.444,
+   "end": 45.934
+  },
+  {
+   "id": "h1",
+   "text": "Una vida plena en Cristo, hoy.",
+   "start": 46.634,
+   "end": 49.083
+  }
+ ],
+ "cues": {
+  "a1_resignarte": 1.574,
+  "b2_ya": 4.007,
+  "b2_esto": 5.232,
+  "b2_toco": 7.272,
+  "b3_dentro": 9.305,
+  "c2_aqui": 11.788,
+  "c2_dios": 12.604,
+  "d1_preso": 16.061,
+  "d2_aprendido": 17.178,
+  "d2_cualquiera": 18.402,
+  "e2_aprendio": 22.976,
+  "e3_tambien": 24.55,
+  "f1_tienes": 28.415,
+  "f2_estas": 30.448,
+  "f3_corazon": 35.338,
+  "f3_confiando": 35.746,
+  "g1_anhelos": 39.611,
+  "g2_descansar": 41.852,
+  "g2_tiempos": 45.526,
+  "h1_hoy": 48.674
+ },
+ "events": {
+  "hook_page": 0.0,
+  "hook_write": 0.12,
+  "hook_strike": 1.574,
+  "hook_title": 1.983,
+  "s2_q1": 3.907,
+  "s2_q2": 5.132,
+  "s2_rinde": 7.981,
+  "s3_color": 10.313,
+  "s3_aqui": 11.688,
+  "s3_dios": 12.504,
+  "s4_card": 16.319,
+  "s4_mark": 17.128,
+  "s5_word": 20.923,
+  "s5_under": 22.876,
+  "s5_circle": 23.734,
+  "s6_note": 26.024,
+  "s6_c1": 28.673,
+  "s6_c2": 30.706,
+  "s6_c3": 35.746,
+  "s7_descansar": 41.772,
+  "s7_tiempos": 45.446,
+  "s8_logo": 46.334,
+  "s8_hoy": 48.574,
+  "s8_comunidad": 49.533
+ }
+}

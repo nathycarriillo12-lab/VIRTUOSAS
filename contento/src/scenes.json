@@ -1,0 +1,46 @@
+{
+ "fps": 30,
+ "total": 1568,
+ "scenes": [
+  {
+   "name": "hook",
+   "from": 0,
+   "dur": 104
+  },
+  {
+   "name": "resignacion",
+   "from": 104,
+   "dur": 202
+  },
+  {
+   "name": "contento",
+   "from": 306,
+   "dur": 124
+  },
+  {
+   "name": "biblia",
+   "from": 430,
+   "dur": 194
+  },
+  {
+   "name": "aprendido",
+   "from": 624,
+   "dur": 154
+  },
+  {
+   "name": "practica",
+   "from": 778,
+   "dur": 358
+  },
+  {
+   "name": "central",
+   "from": 1136,
+   "dur": 250
+  },
+  {
+   "name": "cierre",
+   "from": 1386,
+   "dur": 182
+  }
+ ]
+}
