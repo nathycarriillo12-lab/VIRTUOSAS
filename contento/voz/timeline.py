@@ -18,15 +18,27 @@ CUES = {
 # Eventos visuales + sonoros (fuente única para animación y SFX): nombre -> (referencia, desplazamiento s)
 #   referencia: 'abs' | 'L:<id>' (inicio de frase) | 'E:<id>' (fin de frase) | '<cue>'
 EVENTS = {
- 'hook_page': ('abs', 0.0), 'hook_write': ('abs', 0.12), 'hook_strike': ('a1_resignarte', 0.0), 'hook_title': ('E:a1', 0.0),
- 's2_q1': ('b2_ya', -0.1), 's2_q2': ('b2_esto', -0.1), 's2_rinde': ('L:b3', -0.1),
- 's3_color': ('L:c1', 0.0), 's3_aqui': ('c2_aqui', -0.1), 's3_dios': ('c2_dios', -0.1),
- 's4_card': ('L:d2', -0.45), 's4_mark': ('d2_aprendido', -0.05),
- 's5_word': ('L:e1', -0.12), 's5_under': ('e2_aprendio', -0.1), 's5_circle': ('L:e3', 0.0),
- 's6_note': ('L:f1', -0.35), 's6_c1': ('E:f1', -0.15), 's6_c2': ('E:f2', -0.15), 's6_c3': ('f3_confiando', 0.0),
+ # 1 · gancho
+ 'hook_strip': ('abs', 0.05), 'hook_strike': ('a1_resignarte', 0.0), 'hook_rip': ('a1_resignarte', 0.4), 'hook_title': ('a1_resignarte', 0.75),
+ # 2 · resignación (calle → tarjeta → reverso del sobre → rostro)
+ 's2_card': ('E:b1', -0.45), 's2_stamp': ('E:b1', -0.1), 's2_back': ('L:b2', -0.12), 's2_q1': ('b2_ya', -0.05), 's2_q2': ('b2_esto', -0.05), 's2_rinde': ('L:b3', -0.12),
+ # 3 · contentamiento
+ 's3_lift': ('L:c1', 0.15), 's3_aqui': ('c2_aqui', -0.08), 's3_dios': ('c2_dios', -0.1), 's3_walk': ('E:c2', -0.6),
+ # 4 · Pablo bajo custodia (Hch 28)
+ 's4_preso': ('d1_preso', 0.0), 's4_med': ('E:d1', 0.15), 's4_pap': ('d2_cualquiera', -0.45), 's4_mark': ('d2_cualquiera', 0.25),
+ # 5 · aprendido → gota de tinta
+ 's5_word': ('L:e1', -0.15), 's5_under': ('E:e1', -0.15), 's5_circle': ('e2_aprendio', 0.05), 's5_drop': ('L:e3', 0.05),
+ # 6 · tres microescenas
+ 's6_tienes': ('f1_tienes', -0.05), 's6_b': ('L:f2', -0.15), 's6_sirve': ('L:f2', 0.0), 's6_c': ('L:f3', -0.15), 's6_corazon': ('f3_corazon', -0.05),
+ # 7 · jardín
  's7_descansar': ('g2_descansar', -0.08), 's7_tiempos': ('g2_tiempos', -0.08),
+ # 8 · cierre
  's8_logo': ('L:h1', -0.3), 's8_hoy': ('h1_hoy', -0.1), 's8_comunidad': ('E:h1', 0.45),
 }
+SCENES = ['hook', 'resignacion', 'contento', 'pablo', 'aprendido', 'practica', 'jardin', 'cierre']
+# Storyboard aprobado: duración de cada escena (s) y frases que contiene
+WINDOWS = [4, 7, 5, 10, 5, 8, 9, 4]
+GROUPS = [['a1'], ['b1', 'b2', 'b3'], ['c1', 'c2'], ['d1', 'd2'], ['e1', 'e2', 'e3'], ['f1', 'f2', 'f3'], ['g1', 'g2'], ['h1']]
 words = lambda t: re.findall(r"[\wÁÉÍÓÚáéíóúñÑüÜ\-]+", t)
 
 def provisional(rate=2.45, lead=0.35):
@@ -39,6 +51,26 @@ def provisional(rate=2.45, lead=0.35):
                 i = w.index(cw); cues[k] = round(t + d * i / len(w), 3)
         t += d + pause
     return lines, cues
+
+def storyboard():
+    T = {lid: txt for lid, txt, _ in SCRIPT}
+    lines, cues, t0 = [], {}, 0.0
+    for win, grp in zip(WINDOWS, GROUPS):
+        lead, tail, gap = 0.35, (0.6 if grp != ['h1'] else 2.2), 0.3
+        if grp == ['a1']: tail = 1.6
+        nw = [len(words(T[g])) for g in grp]
+        k = (win - lead - tail - gap * (len(grp) - 1)) / sum(nw)
+        t = t0 + lead
+        for g, n in zip(grp, nw):
+            d = n * k
+            lines.append({'id': g, 'text': T[g], 'start': round(t, 3), 'end': round(t + d, 3)})
+            w = words(T[g])
+            for c, (cl, cw) in CUES.items():
+                if cl == g: cues[c] = round(t + d * w.index(cw) / len(w), 3)
+            t += d + gap
+        t0 += win
+    order = {lid: i for i, (lid, _, _) in enumerate(SCRIPT)}
+    return sorted(lines, key=lambda l: order[l['id']]), cues
 
 def real():
     m = json.load(open('voz/medidas.json'))   # {"lines": {id: [start, end]}, "cues": {name: t}} en tiempo original
@@ -53,7 +85,7 @@ def real():
     return lines, {k: to_new(v) for k, v in m['cues'].items()}
 
 mode = sys.argv[1] if len(sys.argv) > 1 else 'provisional'
-lines, cues = provisional() if mode == 'provisional' else real()
+lines, cues = {'provisional': provisional, 'storyboard': storyboard, 'real': real}[mode]()
 missing = [k for k in CUES if k not in cues]
 assert not missing, missing
 LB = {l['id']: l for l in lines}
@@ -63,6 +95,14 @@ def ev(ref, d):
     if ref.startswith('E:'): return round(LB[ref[2:]]['end'] + d, 3)
     return round(cues[ref] + d, 3)
 events = {k: ev(r, d) for k, (r, d) in EVENTS.items()}
-out = {'mode': mode, 'duration': round(lines[-1]['end'] + 3.2, 3), 'lines': lines, 'cues': cues, 'events': events}
+if mode == 'storyboard':
+    starts = [sum(WINDOWS[:i]) for i in range(len(WINDOWS))]; duration = float(sum(WINDOWS))
+else:
+    L0 = lambda i: LB[i]['start']
+    starts = [0.0, max(L0('b1') - 0.15, events['hook_title'] + 1.3), L0('c1') - 0.15, L0('d1') - 0.2,
+              L0('e1') - 0.3, L0('f1') - 0.25, L0('g1') - 0.2, L0('h1') - 0.4]
+    duration = round(lines[-1]['end'] + 2.6, 3)
+out = {'mode': mode, 'duration': duration, 'lines': lines, 'cues': cues, 'events': events,
+       'scenes': [{'name': n, 'start': round(t, 3)} for n, t in zip(SCENES, starts)], 'voz': mode == 'real'}
 json.dump(out, open('src/timeline.json', 'w'), ensure_ascii=False, indent=1)
 print(mode, 'narración termina en', lines[-1]['end'], 's · video', out['duration'], 's')

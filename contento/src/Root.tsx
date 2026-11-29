@@ -1,8 +1,7 @@
 import React from 'react';
 import {Composition, continueRender, delayRender, staticFile} from 'remotion';
-import {ContentoVideo} from './Video';
+import {ContentoVideo, TOTAL} from './Video';
 import {Review, REVIEW_N} from './Review';
-import plan from './scenes.json';
 import fonts from '../public/fonts/fonts.json';
 
 const handle = delayRender('Cargando tipografías');
@@ -21,7 +20,7 @@ Promise.all(
 
 export const Root: React.FC = () => (
   <>
-    <Composition id="Contento" component={ContentoVideo} durationInFrames={plan.total} fps={30} width={1080} height={1920} />
+    <Composition id="Contento" component={ContentoVideo} durationInFrames={TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="Revision" component={Review} durationInFrames={REVIEW_N * 30} fps={30} width={1080} height={1920} />
   </>
 );
