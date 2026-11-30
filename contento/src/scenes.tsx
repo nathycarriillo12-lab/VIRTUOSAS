@@ -1,7 +1,7 @@
 import React from 'react';
 import {Easing, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {Bust, PROTA} from './char';
-import {C, CL, Draw, ease, F, Full, Lined, Mark, Reveal, Scribble, spr, Stamp, vc, vev, vs, Words, Write} from './lib';
+import {C, Circled, CL, Draw, ease, F, Full, Lined, Mark, Reveal, spr, Stamp, vc, vev, vs, Words, Write} from './lib';
 import {Sprig} from './props';
 import {Chain, Community, Envelope, Garden, Kitchen, Notice, PabloWriting, PaperArch, Papyrus, PrayerRoom, RomanRoom, Soldier, Street, Table, Walker} from './world';
 
@@ -149,13 +149,40 @@ const EnvelopeBack: React.FC = () => (
   </svg>
 );
 
+/** Calle + protagonista (plano general o medio). Reutilizada por las escenas 2 y 3. */
+const StreetShot: React.FC<{f: number; k: number; ty?: number; pan: number; glow: number; x: number; walk: number; hold: 'envelope' | 'card' | 'free'; mood: 'neutral' | 'pensive' | 'soft' | 'smile'; look: [number, number]; drop: number; children?: React.ReactNode}> = ({
+  f,
+  k,
+  ty = 0,
+  pan,
+  glow,
+  x,
+  walk,
+  hold,
+  mood,
+  look,
+  drop,
+  children,
+}) => (
+  <div style={{...abs, inset: 0, transformOrigin: '520px 1000px', transform: `translateY(${ty}px) scale(${k})`}}>
+    <Street f={f} pan={pan} glow={glow} />
+    <svg width={1080} height={1920} style={{...abs, inset: 0}}>
+      <g transform={`translate(${x} ${1580 - 1120 * 0.64}) scale(0.64)`}>
+        <Walker l={PROTA} f={f} walk={walk} hold={hold} tote mood={mood} look={look} headDrop={drop}>
+          {children}
+        </Walker>
+      </g>
+    </svg>
+  </div>
+);
+
 export const Resignacion: React.FC<P> = ({from}) => {
   const f = useCurrentFrame();
   const card = E('s2_card', from);
+  const stp = E('s2_stamp', from);
   const back = E('s2_back', from);
   const rinde = E('s2_rinde', from);
-  const stop = card - 14;
-  // 2d · rostro
+  // 2d · rostro: «Se rinde por dentro»
   if (f >= rinde) {
     const g = f - rinde;
     return (
@@ -165,14 +192,14 @@ export const Resignacion: React.FC<P> = ({from}) => {
             <Bust l={PROTA} f={f + from} mood="pensive" look={[-4, 7]} />
           </g>
         </svg>
-        <Desat o={0.8} />
+        <Desat o={0.85} />
         <div style={T(260)}>
           <div style={{...H, fontSize: 150, color: '#5E5562'}}>
             <Reveal d={rinde + 2}>Se rinde</Reveal>
           </div>
           <div style={{...H, fontSize: 150, fontStyle: 'italic', color: '#5E5562'}}>
-            <Reveal d={Q('b3_dentro', from) - 4}>
-              <Mark d={Q('b3_dentro', from) + 4} color="#D5CDD3">
+            <Reveal d={Math.max(rinde + 10, Q('b3_dentro', from) - 4)}>
+              <Mark d={Math.max(rinde + 18, Q('b3_dentro', from) + 4)} color="#D5CDD3">
                 por dentro.
               </Mark>
             </Reveal>
@@ -181,70 +208,74 @@ export const Resignacion: React.FC<P> = ({from}) => {
       </Full>
     );
   }
-  // 2c · reverso del sobre con la frase escrita a mano
-  if (f >= back) {
-    const g = f - back;
-    return (
-      <Full>
-        <div style={{...abs, inset: 0, transform: 'scale(1.6)', transformOrigin: '520px 1000px'}}>
-          <Street f={f + from} pan={-80} glow={0.1} />
-        </div>
-        <Full style={{background: 'rgba(60,48,66,0.35)'}} />
-        <Desat o={0.85} />
-        <div style={{...abs, left: 40, top: 560, width: 1000, height: 700, transform: `rotate(${interpolate(g, [0, 70], [-5, -2], CL)}deg) scale(${interpolate(spr(f, back, 13, 130), [0, 1], [1.25, 1])})`, boxShadow: '0 40px 70px rgba(0,0,0,0.35)'}}>
-          <EnvelopeBack />
-          <div style={{...abs, left: 70, right: 60, top: 150, fontFamily: F.hand, fontWeight: 700, color: '#4A4250', lineHeight: 1.08}}>
-            <div style={{fontSize: 118}}>
-              <Write d={E('s2_q1', from)} dur={16}>«Ya ni modo,</Write>
-            </div>
-            <div style={{fontSize: 96, marginTop: 10}}>
-              <Write d={E('s2_q2', from)} dur={26}>esto es lo que me tocó».</Write>
-            </div>
-          </div>
-        </div>
-      </Full>
-    );
-  }
-  // 2b · la tarjeta con el sello
-  if (f >= card) {
+  // 2b · inserto: la tarjeta NO SELECCIONADA
+  if (f >= card && f < back) {
     const g = f - card;
-    const stp = spr(f, E('s2_stamp', from), 11, 220);
     return (
       <Full style={{background: C.cream}}>
         <Lined bg={C.cream} line="#EEE5E8" margin={false} />
         <svg width={1080} height={1920} style={{...abs, inset: 0}}>
-          <g transform={`translate(540 960) rotate(${-4 + g * 0.04}) scale(${interpolate(g, [0, 40], [1.0, 1.08], CL)})`}>
-            <Notice stamp={Math.min(1, stp)} w={920} />
+          <g transform={`translate(540 960) rotate(${-4 + g * 0.04}) scale(${interpolate(g, [0, 30], [1.0, 1.08], CL)})`}>
+            <Notice stamp={Math.min(1, spr(f, stp, 11, 220))} w={920} />
           </g>
         </svg>
-        <Desat o={ease(f, E('s2_stamp', from), E('s2_stamp', from) + 12, 0, 0.5)} />
       </Full>
     );
   }
-  // 2a · calle: camina leyendo el sobre y se detiene
-  const x = interpolate(f, [0, stop], [-160, 470], {...CL, easing: Easing.out(Easing.quad)});
-  const walk = interpolate(f, [stop - 10, stop], [0.85, 0], CL);
-  const open = ease(f, stop - 4, stop + 6);
+  // 2a · camina con el sobre y se detiene  ·  2c · baja la tarjeta y la mirada (se apaga el color)
+  const isC = f >= back;
+  const stop = card - 12;
+  const g = f - back;
+  const drop = isC ? ease(g, 2, 22, 0, 1, Easing.inOut(Easing.cubic)) : 0;
+  const x = isC ? 470 : interpolate(f, [0, stop], [-170, 470], {...CL, easing: Easing.out(Easing.quad)});
+  const walk = isC ? 0 : interpolate(f, [stop - 14, stop], [0.95, 0], CL);
   return (
     <Full>
-      <div style={{...abs, inset: 0, transformOrigin: '540px 1200px', transform: `scale(${interpolate(f, [0, card], [1.0, 1.12], CL)})`}}>
-        <Street f={f + from} pan={interpolate(f, [0, card], [80, -80], CL)} glow={0.6} />
-        <svg width={1080} height={1920} style={{...abs, inset: 0}}>
-          <g transform={`translate(${x} ${1580 - 1120 * 0.64}) scale(0.64)`}>
-            <Walker l={PROTA} f={f + from} walk={walk} hold="envelope" tote mood="neutral" look={[3, 6]}>
-              <g transform="translate(60 430) rotate(-10)">
-                <Envelope w={210} open={open} />
-              </g>
-            </Walker>
+      <StreetShot
+        f={f + from}
+        k={isC ? interpolate(g, [0, 60], [1.55, 1.62], CL) : interpolate(f, [0, card], [1.0, 1.12], CL)}
+        pan={isC ? -80 : interpolate(f, [0, card], [90, -80], CL)}
+        glow={isC ? 0.6 - 0.5 * drop : 0.6}
+        x={x}
+        walk={walk}
+        hold={isC ? 'card' : 'envelope'}
+        mood={isC ? 'pensive' : 'neutral'}
+        look={isC ? [2, 9] : [3, 6]}
+        drop={drop}
+      >
+        {isC ? (
+          <g transform={`translate(70 ${420 + drop * 90}) rotate(${-6 + drop * 16}) scale(0.42)`}>
+            <Notice stamp={1} />
           </g>
-        </svg>
-      </div>
-      <Desat o={ease(f, stop, card, 0, 0.35)} />
-      <div style={T(170)}>
-        <Strip d={L('b1', from) - 2} rot={-2} size={40} font={F.sans} weight={600} color={C.plum} style={{letterSpacing: '0.28em'}}>
-          LA RESIGNACIÓN DICE:
-        </Strip>
-      </div>
+        ) : (
+          <g transform="translate(60 430) rotate(-10)">
+            <Envelope w={210} open={ease(f, stop - 6, stop + 4)} />
+          </g>
+        )}
+      </StreetShot>
+      {/* la pérdida de color coincide con el desánimo */}
+      <Desat o={isC ? ease(g, 2, 30, 0, 0.85, Easing.inOut(Easing.cubic)) : 0} />
+      {!isC ? (
+        <div style={T(170)}>
+          <Strip d={L('b1', from) - 2} rot={-2} size={40} font={F.sans} weight={600} color={C.plum} style={{letterSpacing: '0.28em'}}>
+            LA RESIGNACIÓN DICE:
+          </Strip>
+        </div>
+      ) : (
+        <div style={{...abs, left: 50, top: 140, width: 980, height: 560, transform: `rotate(${interpolate(g, [0, 50], [-4, -2], CL)}deg) translateY(${interpolate(spr(f, back, 13, 130), [0, 1], [-760, 0])}px)`, boxShadow: '0 30px 60px rgba(0,0,0,0.3)'}}>
+          <div style={{...abs, inset: 0, transform: 'scale(0.98, 0.8)', transformOrigin: '0 0'}}>
+            <EnvelopeBack />
+          </div>
+          <div style={{...abs, left: 64, right: 50, top: 90, fontFamily: F.hand, fontWeight: 700, color: '#4A4250', lineHeight: 1.08}}>
+            <div style={{fontSize: 112}}>
+              <Write d={E('s2_q1', from)} dur={16}>«Ya ni modo,</Write>
+            </div>
+            <div style={{fontSize: 90, marginTop: 8}}>
+              <Write d={E('s2_q2', from)} dur={24}>esto es lo que me tocó».</Write>
+            </div>
+          </div>
+        </div>
+      )}
     </Full>
   );
 };
@@ -252,33 +283,39 @@ export const Resignacion: React.FC<P> = ({from}) => {
 // ═════════════ 3 · EL CONTENTAMIENTO (5 s) ═════════════
 export const Contento: React.FC<P> = ({from}) => {
   const f = useCurrentFrame();
+  const fold = E('s3_fold', from);
   const lift = E('s3_lift', from);
   const aq = E('s3_aqui', from);
   const di = E('s3_dios', from);
   const go = E('s3_walk', from);
+  const fp = ease(f, fold, fold + 24, 0, 1, Easing.inOut(Easing.cubic)); // doblar y guardar
+  const halfFold = Math.min(1, fp * 2);
+  const toBag = Math.max(0, fp * 2 - 1);
   const up = ease(f, lift, lift + 16, 0, 1, Easing.inOut(Easing.cubic));
   const color = ease(f, lift, lift + 30, 0, 1, Easing.inOut(Easing.cubic));
-  const fold = ease(f, lift - 8, lift + 10, 0, 1, Easing.inOut(Easing.cubic));
-  const k = interpolate(f, [0, lift + 30], [1.5, 1.04], {...CL, easing: Easing.inOut(Easing.cubic)});
-  const ty = interpolate(f, [0, lift + 30], [0, 220], {...CL, easing: Easing.inOut(Easing.cubic)});
-  const x = interpolate(f, [go, go + 60], [470, 900], {...CL, easing: Easing.in(Easing.quad)});
-  const walk = f > go ? 0.85 : 0;
+  const cam = ease(f, lift, lift + 34, 0, 1, Easing.inOut(Easing.cubic));
+  const x = interpolate(f, [go, go + 80], [470, 990], {...CL, easing: Easing.in(Easing.quad)});
   return (
     <Full>
-      <div style={{...abs, inset: 0, transformOrigin: '520px 1100px', transform: `translateY(${ty}px) scale(${k})`}}>
-        <Street f={f + from} pan={-80 - Math.max(0, f - go) * 1.2} glow={0.15 + 0.85 * color} />
-        <svg width={1080} height={1920} style={{...abs, inset: 0}}>
-          <g transform={`translate(${x} ${1580 - 1120 * 0.64}) scale(0.64)`}>
-            <Walker l={PROTA} f={f + from} walk={walk} hold={fold < 1 ? 'card' : 'free'} tote mood={f > aq ? 'smile' : up > 0.5 ? 'soft' : 'pensive'} look={up > 0.5 ? [3, -6] : [2, 9]} headDrop={1 - up}>
-              {fold < 1 ? (
-                <g transform={`translate(${70 + fold * 90} ${420 + fold * 230}) rotate(${-6 + fold * 30}) scale(${0.42 * (1 - fold)})`}>
-                  <Notice stamp={1} />
-                </g>
-              ) : null}
-            </Walker>
+      <StreetShot
+        f={f + from}
+        k={interpolate(cam, [0, 1], [1.55, 1.04])}
+        ty={interpolate(cam, [0, 1], [0, 210])}
+        pan={-80 - Math.max(0, f - go) * 1.6}
+        glow={0.1 + 0.9 * color}
+        x={x}
+        walk={f > go ? 1.0 : 0}
+        hold={fp < 1 ? 'card' : 'free'}
+        mood={f > aq ? 'smile' : up > 0.5 ? 'soft' : 'pensive'}
+        look={up > 0.5 ? [3, -6] : [2, 9]}
+        drop={1 - up}
+      >
+        {fp < 1 ? (
+          <g transform={`translate(${70 + toBag * 80} ${510 + toBag * 150}) rotate(${10 + toBag * 20}) scale(${0.42 * (1 - 0.55 * halfFold) * (1 - 0.75 * toBag)} ${0.42 * (1 - 0.75 * toBag)})`} opacity={1 - toBag * 0.6}>
+            <Notice stamp={1} />
           </g>
-        </svg>
-      </div>
+        ) : null}
+      </StreetShot>
       <Desat o={0.85 * (1 - color)} />
       <Full style={{background: `radial-gradient(circle at 70% 30%, rgba(255,226,170,${0.35 * color}) 0%, transparent 55%)`}} />
       <svg width={1080} height={1920} style={{...abs, inset: 0}}>
@@ -371,9 +408,10 @@ export const Pablo: React.FC<P> = ({from}) => {
     const g = f - med;
     return (
       <Full>
-        <div style={{...abs, inset: 0, transformOrigin: '700px 1200px', transform: `scale(${interpolate(g, [0, 110], [1.85, 2.05], CL)})`}}>
+        <div style={{...abs, inset: 0, transformOrigin: '740px 1240px', transform: `scale(${interpolate(g, [0, 100], [1.9, 2.15], CL)})`}}>
           <RomanScene f={f + from} clink={-999} />
         </div>
+        <Full style={{background: `radial-gradient(circle at ${72 + Math.sin(g / 26) * 8}% ${16 + g * 0.05}%, rgba(255,236,196,0.42) 0%, transparent 52%)`}} />
         <div style={T(170)}>
           <div style={{...H, fontSize: 92, color: '#3A2830', textShadow: '0 0 24px rgba(255,244,226,0.95)'}}>
             <Reveal d={L('d2', from) - 3}>«…he aprendido</Reveal>
@@ -410,42 +448,46 @@ export const Pablo: React.FC<P> = ({from}) => {
 };
 
 // ═════════════ 5 · APRENDIDO → gota de tinta (5 s) ═════════════
+const WORD_FONT = '600 136px "Playfair Display"';
 export const Aprendido: React.FC<P> = ({from}) => {
   const f = useCurrentFrame();
   const w = E('s5_word', from);
   const un = E('s5_under', from);
   const ci = E('s5_circle', from);
   const dr = E('s5_drop', from);
-  const lift = spr(f, w, 12, 140);
+  const lift = spr(f, w, 13, 120);
+  const away = ease(f, w + 2, w + 22, 0, 1, Easing.in(Easing.cubic)); // el papiro sale y queda la página
   const fall = ease(f, dr, dr + 7, 0, 1, Easing.in(Easing.quad));
   const splat = ease(f, dr + 7, dr + 22, 0, 1, Easing.out(Easing.cubic));
   return (
-    <Full style={{background: '#7E5F4E'}}>
+    <Full>
+      <Lined bg={C.cream} line="#EEE5E8" />
+      <div style={{...abs, inset: 0, background: '#7E5F4E', opacity: 1 - away}} />
       <svg width={1080} height={1920} style={{...abs, inset: 0}}>
-        <g transform={`translate(540 980) rotate(-3) scale(${interpolate(f, [0, 150], [1.12, 1.2], CL)})`}>
+        <g transform={`translate(${540 - away * 120} ${980 + away * 1500}) rotate(${-3 + away * 10}) scale(1.06)`}>
           <Papyrus />
         </g>
       </svg>
-      <div style={{...abs, left: 120, top: 330, transform: 'rotate(-4deg)', fontFamily: F.hand, fontWeight: 700, fontSize: 86, color: '#4A3528'}}>
-        <Write d={L('e1', from)} dur={16}>No nació sabiendo.</Write>
+      <div style={{...abs, left: 120, top: 360, transform: 'rotate(-4deg)', fontFamily: F.hand, fontWeight: 700, fontSize: 92, color: C.brown}}>
+        <Write d={Math.max(w + 12, L('e1', from))} dur={16}>No nació sabiendo.</Write>
       </div>
-      <div style={{...abs, left: 0, right: 0, top: 720, textAlign: 'center'}}>
-        <div style={{position: 'relative', display: 'inline-block', transform: `translate(${(1 - lift) * -180}px, ${(1 - lift) * 140}px) scale(${0.4 + 0.6 * lift})`}}>
-          <div style={{...H, fontWeight: 600, fontSize: 162, color: C.plum, letterSpacing: '0.01em'}}>APRENDIDO</div>
-          <svg width={920} height={70} style={{...abs, left: -6, top: 176, overflow: 'visible'}}>
-            <Draw d="M10 34 C200 14 420 46 640 24 S 880 30 910 18" start={un} dur={9} sw={18} color={C.plum} />
+      <div style={{...abs, left: 0, right: 0, top: 760, textAlign: 'center'}}>
+        <div style={{position: 'relative', display: 'inline-block', transform: `translate(${(1 - lift) * -230}px, ${(1 - lift) * -130}px) scale(${0.42 + 0.58 * lift})`}}>
+          <Circled text="APRENDIDO" font={WORD_FONT} lineHeight={146} letterSpacingPx={1.4} d={ci} dur={18} sw={5} seed={3}>
+            <div style={{...H, fontWeight: 600, fontSize: 136, lineHeight: '146px', color: interpolate(lift, [0, 1], [0, 1]) > 0.5 ? C.plum : '#3A2830', letterSpacing: '0.01em'}}>APRENDIDO</div>
+          </Circled>
+          <svg width={780} height={40} style={{...abs, left: 10, top: 142, overflow: 'visible'}}>
+            <Draw d="M8 16 C170 6 360 22 550 10 S 740 14 770 8" start={un} dur={9} sw={7} color={C.gold} />
           </svg>
-          <Scribble w={1020} h={360} d={ci} dur={14} sw={9} style={{left: -56, top: -76, transform: 'scaleY(-1)'}} />
         </div>
       </div>
-      <div style={{...abs, right: 110, top: 1150, transform: 'rotate(3deg)', fontFamily: F.hand, fontWeight: 700, fontSize: 104, color: '#4A3528'}}>
-        <Reveal d={L('e2', from) - 2}>
-          <Mark d={un + 2} color="rgba(212,175,124,0.55)">
+      <div style={{...abs, right: 110, top: 1220, transform: 'rotate(3deg)', fontFamily: F.hand, fontWeight: 700, fontSize: 108, color: C.brown}}>
+        <Reveal d={Math.max(w + 20, L('e2', from) - 2)}>
+          <Mark d={Math.max(w + 26, L('e2', from) + 4)} color="rgba(212,175,124,0.6)">
             Lo aprendió.
           </Mark>
         </Reveal>
       </div>
-      {/* gota de tinta que se expande y abre el mundo actual */}
       {f >= dr ? (
         <svg width={1080} height={1920} style={{...abs, inset: 0}}>
           <circle cx={540} cy={interpolate(fall, [0, 1], [-60, 1180])} r={26 + 2400 * splat} fill={C.plum} />
@@ -512,10 +554,10 @@ export const Practica: React.FC<P> = ({from}) => {
         </svg>
         <div style={T(130)}>
           <div style={{fontFamily: F.script, fontSize: 170, color: C.plum, lineHeight: 1, textShadow: '0 0 26px rgba(255,248,236,0.9)'}}>
-            <Write d={L('f1', from)} dur={14}>Agradece</Write>
+            <Write d={Math.max(6, L('f1', from))} dur={14}>Agradece</Write>
           </div>
           <div style={{...H, fontSize: 80, marginTop: 6, textShadow: '0 0 26px rgba(255,248,236,0.9)'}}>
-            <Words text="lo que" d={L('f1', from) + 8} />{' '}
+            <Words text="lo que" d={Math.max(6, L('f1', from)) + 8} />{' '}
             <Reveal d={ti - 6}>
               <Mark d={ti} dur={12}>
                 <i>hoy sí tienes.</i>
@@ -529,7 +571,7 @@ export const Practica: React.FC<P> = ({from}) => {
     shot = (
       <>
         <div style={{...abs, inset: 0, transform: `translateX(${interpolate(f, [b, c], [-24, 24], CL)}px) scale(1.04)`}}>
-          <Community f={f + from} />
+          <Community f={f + from} give={ease(f, E('s6_give', from), E('s6_give', from) + 20, 0, 1, Easing.inOut(Easing.cubic))} />
         </div>
         <div style={T(130, {display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 14})}>
           <Strip d={E('s6_sirve', from)} rot={-3} size={140} weight={600} color={C.plum}>
@@ -549,10 +591,10 @@ export const Practica: React.FC<P> = ({from}) => {
         </div>
         <div style={T(110)}>
           <div style={{...H, fontSize: 96, color: C.paper}}>
-            <Words text="Confía a Dios" d={L('f3', from)} />
+            <Words text="Confía a Dios" d={c + 6} />
           </div>
           <div style={{fontFamily: F.script, fontSize: 124, color: C.blush, lineHeight: 1.1, position: 'relative', display: 'inline-block', whiteSpace: 'nowrap'}}>
-            <Write d={hz - 14} dur={20}>lo que hay en tu corazón</Write>
+            <Write d={Math.max(c + 16, hz - 14)} dur={20}>lo que hay en tu corazón</Write>
             <svg width={120} height={110} viewBox="0 0 120 110" style={{...abs, right: -100, top: -40, overflow: 'visible'}}>
               <Draw d="M60 100 C20 70 4 46 8 28 C12 8 40 2 60 26 C80 2 108 8 112 28 C116 46 100 70 60 100Z" start={hz + 4} dur={12} sw={7} color={C.gold} />
             </svg>
@@ -578,8 +620,8 @@ export const Jardin: React.FC<P> = ({from}) => {
   const g1 = L('g1', from);
   return (
     <Full>
-      <div style={{...abs, inset: 0, transformOrigin: '540px 1250px', transform: `scale(${interpolate(f, [0, 270], [1.0, 1.12], CL)})`}}>
-        <Garden f={f + from} walkY={interpolate(f, [0, 270], [0, 70], CL)} />
+      <div style={{...abs, inset: 0, transformOrigin: '540px 1300px', transform: `scale(${interpolate(f, [0, 270], [1.0, 1.16], {...CL, easing: Easing.inOut(Easing.quad)})})`}}>
+        <Garden f={f + from} amp={1.35} walkY={interpolate(f, [0, 270], [0, 60], CL)} near={interpolate(f, [0, 270], [0, 1], {...CL, easing: Easing.inOut(Easing.quad)})} />
       </div>
       <Full style={{background: 'radial-gradient(ellipse at 50% 34%, rgba(255,248,236,0.75) 0%, transparent 42%)'}} />
       <svg width={1080} height={1920} style={{...abs, inset: 0}}>

@@ -391,8 +391,8 @@ export const Chain: React.FC<{x1: number; y1: number; x2: number; y2: number; sa
 /** Pablo sentado escribiendo (detrás de la mesa). Origen en el centro de la cara. write: ciclo de la mano. */
 export const PabloWriting: React.FC<{f: number; write?: boolean}> = ({f, write = true}) => {
   const l = PABLO;
-  const wx = write ? Math.sin(f / 3.2) * 10 + ((f % 60) / 60) * 40 : 0;
-  const wy = write ? Math.abs(Math.sin(f / 3.2)) * -4 : 0;
+  const wx = write ? Math.sin(f / 2.4) * 16 + ((f % 48) / 48) * 70 : 0;
+  const wy = write ? Math.abs(Math.sin(f / 2.4)) * -10 + Math.sin(f / 9) * 4 : 0;
   return (
     <g>
       <HairBack l={l} />
@@ -481,19 +481,47 @@ export const Table: React.FC<{w?: number}> = ({w = 760}) => (
   </g>
 );
 
-/** Papiro en primer plano (textura de fibras) */
-export const Papyrus: React.FC<{w?: number; h?: number}> = ({w = 940, h = 1160}) => (
-  <g>
-    <rect x={-w / 2 + 16} y={-h / 2 + 24} width={w} height={h} fill="#000" opacity={0.18} />
-    <path d={`M${-w / 2} ${-h / 2 + 10} L${w / 2 - 8} ${-h / 2} L${w / 2} ${h / 2 - 12} L${-w / 2 + 6} ${h / 2}Z`} fill="#EAD7AE" />
-    {Array.from({length: 40}).map((_, i) => (
-      <rect key={`h${i}`} x={-w / 2} y={-h / 2 + i * (h / 40) + ((i * 7) % 9)} width={w} height={(i % 4) + 1} fill="#D9C08F" opacity={0.18 + (i % 3) * 0.1} />
-    ))}
-    {Array.from({length: 14}).map((_, i) => (
-      <rect key={`v${i}`} x={-w / 2 + ((i * 97) % w)} y={-h / 2} width={(i % 3) + 1} height={h} fill="#CFB37F" opacity={0.08 + (i % 4) * 0.03} />
-    ))}
-  </g>
-);
+/** Papiro / pergamino antiguo en primer plano: bordes rotos, tono envejecido, manchas y fibras sutiles. */
+export const Papyrus: React.FC<{w?: number; h?: number}> = ({w = 940, h = 1160}) => {
+  const edge: string[] = [];
+  const jit = (i: number, k: number) => Math.sin(i * 12.9898 + k * 78.233) * 0.5 + Math.sin(i * 4.1 + k) * 0.5;
+  const P = 26;
+  for (let i = 0; i <= P; i++) edge.push(`${-w / 2 + (w * i) / P},${-h / 2 + jit(i, 1) * 10}`);
+  for (let i = 0; i <= P; i++) edge.push(`${w / 2 + jit(i, 2) * 9},${-h / 2 + (h * i) / P}`);
+  for (let i = P; i >= 0; i--) edge.push(`${-w / 2 + (w * i) / P},${h / 2 + jit(i, 3) * 12}`);
+  for (let i = P; i >= 0; i--) edge.push(`${-w / 2 + jit(i, 4) * 9},${-h / 2 + (h * i) / P}`);
+  const pts = edge.join(' ');
+  return (
+    <g>
+      <defs>
+        <radialGradient id="pap-age" cx="50%" cy="45%" r="70%">
+          <stop offset="0" stopColor="#EED9AE" />
+          <stop offset="0.65" stopColor="#E2C896" />
+          <stop offset="1" stopColor="#C9A56E" />
+        </radialGradient>
+      </defs>
+      <polygon points={pts} fill="#000" opacity={0.2} transform="translate(16 24)" />
+      <polygon points={pts} fill="url(#pap-age)" />
+      {Array.from({length: 22}).map((_, i) => (
+        <path
+          key={`f${i}`}
+          d={`M${-w / 2 + 10} ${-h / 2 + 30 + i * (h / 22)} C ${-w / 6} ${-h / 2 + 24 + i * (h / 22) + jit(i, 5) * 6}, ${w / 6} ${-h / 2 + 36 + i * (h / 22) + jit(i, 6) * 6}, ${w / 2 - 10} ${-h / 2 + 30 + i * (h / 22)}`}
+          stroke="#B8945E"
+          strokeWidth={1.5 + (i % 3)}
+          fill="none"
+          opacity={0.1 + (i % 4) * 0.03}
+        />
+      ))}
+      {Array.from({length: 5}).map((_, i) => (
+        <rect key={`v${i}`} x={-w / 2 + 120 + i * 170 + jit(i, 7) * 30} y={-h / 2 + 8} width={2} height={h - 16} fill="#B8945E" opacity={0.06} />
+      ))}
+      {[[-260, -300, 120, 70], [240, 180, 160, 90], [-120, 380, 200, 60], [330, -420, 90, 60], [-380, 120, 70, 110]].map(([x, y, rx, ry], i) => (
+        <ellipse key={`m${i}`} cx={x} cy={y} rx={rx} ry={ry} fill="#A9824F" opacity={0.08 + (i % 2) * 0.04} />
+      ))}
+      <polygon points={pts} fill="none" stroke="#A07A4E" strokeWidth={14} opacity={0.28} />
+    </g>
+  );
+};
 
 // ───────────────────────── Cocina por la mañana ─────────────────────────
 export const Kitchen: React.FC<{f: number; mood?: Mood}> = ({f, mood = 'soft'}) => (
@@ -561,7 +589,7 @@ export const Kitchen: React.FC<{f: number; mood?: Mood}> = ({f, mood = 'soft'}) 
 );
 
 // ───────────────────────── Mesa comunitaria ─────────────────────────
-export const Community: React.FC<{f: number}> = ({f}) => (
+export const Community: React.FC<{f: number; give?: number}> = ({f, give = 0}) => (
   <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
     <rect width={1080} height={1920} fill="#F3E3D6" />
     <rect y={1240} width={1080} height={680} fill="#E3CDBE" />
@@ -592,7 +620,7 @@ export const Community: React.FC<{f: number}> = ({f}) => (
       <Walker l={SENORA} f={f} mood="smile" look={[-8, 2]} hold="receive" seed={40} />
     </g>
     {/* bolsa de víveres entre las dos */}
-    <g transform="translate(560 1290)">
+    <g transform={`translate(${520 + give * 90} ${1290 - Math.sin(give * Math.PI) * 30})`}>
       <path d="M-80 -110 L80 -110 L96 110 L-96 110Z" fill="#C9A27A" />
       <path d="M-80 -110 L-60 -140 L60 -140 L80 -110Z" fill="#B98F68" />
       <circle cx={-30} cy={-150} r={30} fill="#D96B6B" />
@@ -654,7 +682,7 @@ export const PrayerRoom: React.FC<{f: number}> = ({f}) => (
 );
 
 // ───────────────────────── Jardín con arcos ─────────────────────────
-export const Garden: React.FC<{f: number; walkY?: number}> = ({f, walkY = 0}) => (
+export const Garden: React.FC<{f: number; walkY?: number; near?: number; amp?: number}> = ({f, walkY = 0, near = 0, amp = 0.7}) => (
   <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
     <defs>
       <linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1">
@@ -683,14 +711,14 @@ export const Garden: React.FC<{f: number; walkY?: number}> = ({f, walkY = 0}) =>
     <rect x={720} y={1160} width={360} height={110} rx={40} fill={C.sage} />
     {/* amigas caminando hacia la cámara */}
     <g transform={`translate(0 ${walkY})`}>
-      <g transform="translate(330 1170) scale(0.42)">
-        <Walker l={AMIGA1} f={f} walk={0.7} phase={10} mood="laugh" look={[6, 0]} seed={31} />
+      <g transform={`translate(${330 - near * 40} ${1170 + near * 60}) scale(${0.42 * (1 + 0.3 * near)})`}>
+        <Walker l={AMIGA1} f={f} walk={amp} phase={10} mood="laugh" look={[6, 0]} seed={31} />
       </g>
-      <g transform="translate(750 1170) scale(0.42)">
-        <Walker l={AMIGA2} f={f} walk={0.7} phase={4} mood="smile" look={[-6, 0]} seed={57} />
+      <g transform={`translate(${750 + near * 40} ${1170 + near * 60}) scale(${0.42 * (1 + 0.3 * near)})`}>
+        <Walker l={AMIGA2} f={f} walk={amp} phase={4} mood="smile" look={[-6, 0]} seed={57} />
       </g>
-      <g transform="translate(540 1185) scale(0.44)">
-        <Walker l={PROTA} f={f} walk={0.7} mood="smile" look={[0, -2]} />
+      <g transform={`translate(540 ${1185 + near * 70}) scale(${0.44 * (1 + 0.3 * near)})`}>
+        <Walker l={PROTA} f={f} walk={amp} mood="smile" look={[0, -2]} />
       </g>
     </g>
     {/* arcos cercanos con rosales trepadores */}

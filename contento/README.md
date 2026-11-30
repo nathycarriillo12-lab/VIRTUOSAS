@@ -8,6 +8,12 @@ Nuevo en este episodio (compatible con la serie):
 - Capa de efectos de sonido sintetizados: papel, lápiz, tachado, pop, palomitas (tick), resaltador, campanita al volver el color.
 - `EVENTS` en `voz/timeline.py`: fuente única de tiempos para animaciones **y** efectos de sonido.
 
+## Círculo manuscrito editorial (estándar de la serie desde el Reel 3)
+`<Circled>` en `src/lib.tsx`: mide el texto real con la fuente cargada (`textWidth`), calcula un óvalo de lados llenos
+(superelipse n≈2,5) que deja las cuatro esquinas del texto DENTRO con margen, añade irregularidad orgánica por semilla
+(cada palabra con forma distinta), curvas Bézier suaves (Catmull-Rom), 1,1 vueltas con cierre por fuera, trazo fino (5 px)
+y dibujo progresivo. Se dibuja detrás del texto (zIndex), sin relleno. Usar en lugar de `Scribble` en próximos episodios.
+
 ## Reel 3 · montaje final (storyboard aprobado)
 Escenas: 1 Gancho (4 s) · 2 Resignación, calle (7 s) · 3 Contentamiento (5 s) · 4 Pablo bajo custodia, Hch 28 (10 s) · 5 APRENDIDO → gota de tinta (5 s) · 6 Agradecer / Servir / Confiar (8 s) · 7 Jardín con las amigas (9 s) · 8 Cierre (4 s) = 52 s.
 - Ilustraciones nuevas (vectores): `src/world.tsx`. Montaje: `src/scenes.tsx`, `src/Video.tsx`.

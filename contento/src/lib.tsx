@@ -262,3 +262,93 @@ export const Lined: React.FC<{bg?: string; line?: string; margin?: boolean}> = (
     {margin ? <div style={{position: 'absolute', left: 118, top: 0, bottom: 0, width: 3, background: C.rose, opacity: 0.7}} /> : null}
   </Full>
 );
+
+// ───────────────────────── Círculo manuscrito editorial (VIRTUOSAS) ─────────────────────────
+let _ctx: CanvasRenderingContext2D | null = null;
+/** Ancho real de un texto con la fuente ya cargada (p. ej. '600 162px "Playfair Display"') */
+export const textWidth = (text: string, font: string, letterSpacingPx = 0) => {
+  if (!_ctx) _ctx = document.createElement('canvas').getContext('2d');
+  if (!_ctx) return text.length * 0.6 * parseFloat(font.match(/(\d+)px/)?.[1] ?? '100');
+  _ctx.font = font;
+  return _ctx.measureText(text).width + letterSpacingPx * Math.max(0, text.length - 1);
+};
+
+const rnd = (seed: number, i: number) => {
+  const x = Math.sin(seed * 127.1 + i * 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+
+/**
+ * Trazado orgánico: óvalo de lados llenos (superelipse n≈2,5) ligeramente imperfecto, 1,1 vueltas,
+ * con cierre que pasa por fuera del inicio. rx/ry se calculan para que las 4 esquinas del texto
+ * queden DENTRO del trazo con margen (las letras nunca se cruzan).
+ */
+export const handCirclePath = (w: number, h: number, margin: number, seed = 1) => {
+  const n = 2.5;
+  const ry = h / 2 + margin * 1.6;
+  const k = Math.pow((h / 2 + margin * 0.35) / ry, n);
+  const rx = (w / 2 + margin * 0.3) / Math.pow(Math.max(0.05, 0.97 - k), 1 / n);
+  const cx = rx * 1.06 + 12;
+  const cy = ry * 1.06 + 12;
+  const turns = 1.1;
+  const N = 30;
+  const a0 = -2.3 + (rnd(seed, 0) - 0.5) * 0.4; // empieza arriba a la izquierda
+  const se = (v: number) => Math.sign(v) * Math.pow(Math.abs(v), 2 / n);
+  const pts: [number, number][] = [];
+  for (let i = 0; i <= N; i++) {
+    const t = i / N;
+    const a = a0 + t * turns * Math.PI * 2;
+    const wob = 1 + (rnd(seed, i + 1) - 0.5) * 0.025 + Math.sin(a * 2 + seed) * 0.01;
+    const spiral = 1 + t * 0.05; // el final pasa por fuera del inicio
+    pts.push([cx + se(Math.cos(a)) * rx * wob * spiral, cy + se(Math.sin(a)) * ry * wob * spiral]);
+  }
+  // Catmull-Rom → Bézier cúbica (curvas suaves)
+  let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[Math.min(pts.length - 1, i + 2)];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  return {d, W: cx * 2, H: cy * 2};
+};
+
+/**
+ * Círculo manuscrito que rodea una palabra SIN taparla: se dibuja detrás del texto (zIndex 0),
+ * con margen de seguridad, trazo fino y entrada progresiva.
+ * Uso: <Circled text="APRENDIDO" font='600 162px "Playfair Display"' d={...}><span>APRENDIDO</span></Circled>
+ */
+export const Circled: React.FC<{
+  text: string;
+  font: string;
+  lineHeight: number;
+  d: number;
+  dur?: number;
+  color?: string;
+  sw?: number;
+  seed?: number;
+  letterSpacingPx?: number;
+  children: React.ReactNode;
+}> = ({text, font, lineHeight, d, dur = 16, color = C.plum, sw = 5, seed = 1, letterSpacingPx = 0, children}) => {
+  const f = useCurrentFrame();
+  const w = textWidth(text, font, letterSpacingPx);
+  const h = lineHeight * 0.78;
+  const margin = Math.max(30, h * 0.38);
+  const {d: path, W, H} = handCirclePath(w, h, margin, seed);
+  const p = ease(f, d, d + dur, 0, 1, Easing.inOut(Easing.sin));
+  return (
+    <span style={{position: 'relative', display: 'inline-block'}}>
+      <svg
+        width={W}
+        height={H}
+        style={{position: 'absolute', left: (w - W) / 2, top: (lineHeight - H) / 2 + lineHeight * 0.04, overflow: 'visible', zIndex: 0, pointerEvents: 'none'}}
+      >
+        <path d={path} fill="none" stroke={color} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />
+      </svg>
+      <span style={{position: 'relative', zIndex: 1}}>{children}</span>
+    </span>
+  );
+};
