@@ -1,0 +1,18 @@
+{
+ "fuente": "voz/original/VIRTUOSAS_Reel_3_ORIGINAL.m4a — tiempos en la grabación original (s)",
+ "nota": "La grabación no incluye «Una vida plena en Cristo, hoy» (h1). h1 se marca como virtual (sin audio) para el cierre visual.",
+ "pausas_extra": [[3.80, 1.0], [9.52, 0.3], [13.72, 0.2], [15.82, 0.4], [19.95, 0.3], [25.45, 0.2], [27.60, 0.35], [29.32, 0.2]],
+ "lines": {
+  "a1": [1.44, 3.65], "b1": [3.96, 5.30], "b2": [5.44, 7.56], "b3": [7.67, 9.36], "c1": [9.63, 11.30], "c2": [11.40, 13.40],
+  "d1": [14.06, 15.62], "d2": [16.02, 19.75], "e1": [20.19, 21.45], "e2": [21.73, 22.90], "e3": [23.19, 25.21],
+  "f1": [25.67, 27.49], "f2": [27.71, 29.11], "f3": [29.51, 34.75], "g1": [35.49, 38.57], "g2": [38.80, 43.65],
+  "h1": [45.40, 47.30]
+ },
+ "virtual": ["h1"],
+ "cues": {
+  "a1_resignarte": 2.95, "b2_ya": 5.44, "b2_esto": 6.30, "b2_toco": 7.10, "b3_dentro": 8.62, "c2_aqui": 11.40, "c2_dios": 12.38,
+  "d1_preso": 15.25, "d2_aprendido": 16.25, "d2_cualquiera": 17.60, "e2_aprendio": 22.05, "e3_tambien": 23.50,
+  "f1_tienes": 27.05, "f2_estas": 28.65, "f3_corazon": 31.75, "f3_confiando": 32.95,
+  "g1_anhelos": 37.05, "g2_descansar": 38.95, "g2_tiempos": 43.05, "h1_hoy": 46.8
+ }
+}

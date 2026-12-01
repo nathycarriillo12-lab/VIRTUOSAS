@@ -86,13 +86,12 @@ def storyboard():
 
 def real():
     m = json.load(open('voz/medidas.json'))   # {"lines": {id: [start, end]}, "cues": {name: t}} en tiempo original
-    keep = json.load(open('voz/offset.json'))['keep']   # tramos conservados por process_voice.py
+    segs = json.load(open('voz/offset.json'))['segs']   # [inicio_orig, fin_orig, inicio_nuevo] (process_reel3.py)
     def to_new(t):
-        acc = 0.0
-        for a, b in keep:
-            if t <= b: return round(acc + max(0.0, t - a), 3)
-            acc += b - a
-        return round(acc, 3)
+        for a, b, n0 in segs:
+            if t <= b: return round(n0 + max(0.0, t - a), 3)
+        a, b, n0 = segs[-1]
+        return round(n0 + (t - a), 3)
     lines = [{'id': lid, 'text': txt, 'start': to_new(m['lines'][lid][0]), 'end': to_new(m['lines'][lid][1])} for lid, txt, _ in SCRIPT]
     return lines, {k: to_new(v) for k, v in m['cues'].items()}
 

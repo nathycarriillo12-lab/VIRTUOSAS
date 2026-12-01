@@ -1,201 +1,201 @@
 {
- "mode": "storyboard",
- "duration": 52.0,
+ "mode": "real",
+ "duration": 51.71,
  "lines": [
   {
    "id": "a1",
    "text": "Contentarte no es resignarte.",
-   "start": 0.35,
-   "end": 2.4
+   "start": 0.3,
+   "end": 2.51
   },
   {
    "id": "b1",
    "text": "La resignación dice:",
-   "start": 4.35,
-   "end": 5.372
+   "start": 3.82,
+   "end": 5.16
   },
   {
    "id": "b2",
    "text": "“Ya ni modo, esto es lo que me tocó”.",
-   "start": 5.672,
-   "end": 8.738
+   "start": 5.3,
+   "end": 7.42
   },
   {
    "id": "b3",
    "text": "Se rinde por dentro.",
-   "start": 9.038,
-   "end": 10.4
+   "start": 7.53,
+   "end": 9.22
   },
   {
    "id": "c1",
    "text": "El contentamiento dice:",
-   "start": 11.35,
-   "end": 12.756
+   "start": 9.79,
+   "end": 11.46
   },
   {
    "id": "c2",
    "text": "“Aquí también Dios está obrando”.",
-   "start": 13.056,
-   "end": 15.4
+   "start": 11.56,
+   "end": 13.56
   },
   {
    "id": "d1",
    "text": "Pablo lo escribió estando preso:",
-   "start": 16.35,
-   "end": 19.475
+   "start": 14.42,
+   "end": 15.98
   },
   {
    "id": "d2",
    "text": "“He aprendido a contentarme, cualquiera que sea mi situación”.",
-   "start": 19.775,
-   "end": 25.4
+   "start": 16.78,
+   "end": 20.51
   },
   {
    "id": "e1",
    "text": "No nació sabiendo.",
-   "start": 26.35,
-   "end": 27.385
+   "start": 21.25,
+   "end": 22.51
   },
   {
    "id": "e2",
    "text": "Lo aprendió.",
-   "start": 27.685,
-   "end": 28.375
+   "start": 22.79,
+   "end": 23.96
   },
   {
    "id": "e3",
    "text": "Y tú también puedes aprenderlo.",
-   "start": 28.675,
-   "end": 30.4
+   "start": 24.25,
+   "end": 26.27
   },
   {
    "id": "f1",
    "text": "Agradece lo que hoy sí tienes.",
-   "start": 31.35,
-   "end": 32.898
+   "start": 26.93,
+   "end": 28.75
   },
   {
    "id": "f2",
    "text": "Sirve donde hoy estás.",
-   "start": 33.198,
-   "end": 34.23
+   "start": 29.32,
+   "end": 30.72
   },
   {
    "id": "f3",
    "text": "Y habla con Dios de aquello que hay en tu corazón, confiando en su voluntad.",
-   "start": 34.53,
-   "end": 38.4
+   "start": 31.32,
+   "end": 36.56
   },
   {
    "id": "g1",
    "text": "Puedo seguir presentando mis anhelos delante de Dios",
-   "start": 39.35,
-   "end": 42.613
+   "start": 37.3,
+   "end": 40.38
   },
   {
    "id": "g2",
    "text": "y descansar en su voluntad, aun cuando no comprenda sus tiempos.",
-   "start": 42.913,
-   "end": 47.4
+   "start": 40.61,
+   "end": 45.46
   },
   {
    "id": "h1",
    "text": "Una vida plena en Cristo, hoy.",
-   "start": 48.35,
-   "end": 49.8
+   "start": 47.21,
+   "end": 49.11
   }
  ],
  "cues": {
-  "a1_resignarte": 1.887,
-  "b2_ya": 5.672,
-  "b2_esto": 6.694,
-  "b2_toco": 8.397,
-  "b3_dentro": 10.059,
-  "c2_aqui": 13.056,
-  "c2_dios": 13.994,
-  "d1_preso": 18.85,
-  "d2_aprendido": 20.4,
-  "d2_cualquiera": 22.275,
-  "e2_aprendio": 28.03,
-  "e3_tambien": 29.365,
-  "f1_tienes": 32.64,
-  "f2_estas": 33.972,
-  "f3_corazon": 37.11,
-  "f3_confiando": 37.368,
-  "g1_anhelos": 40.982,
-  "g2_descansar": 43.321,
-  "g2_tiempos": 46.992,
-  "h1_hoy": 49.558
+  "a1_resignarte": 1.81,
+  "b2_ya": 5.3,
+  "b2_esto": 6.16,
+  "b2_toco": 6.96,
+  "b3_dentro": 8.48,
+  "c2_aqui": 11.56,
+  "c2_dios": 12.54,
+  "d1_preso": 15.61,
+  "d2_aprendido": 17.01,
+  "d2_cualquiera": 18.36,
+  "e2_aprendio": 23.11,
+  "e3_tambien": 24.56,
+  "f1_tienes": 28.31,
+  "f2_estas": 30.26,
+  "f3_corazon": 33.56,
+  "f3_confiando": 34.76,
+  "g1_anhelos": 38.86,
+  "g2_descansar": 40.76,
+  "g2_tiempos": 44.86,
+  "h1_hoy": 48.61
  },
  "events": {
   "hook_strip": 0.05,
-  "hook_strike": 1.25,
-  "hook_rip": 1.65,
-  "hook_title": 2.0,
-  "s2_card": 6.0,
-  "s2_stamp": 6.35,
-  "s2_back": 7.2,
-  "s2_q1": 7.55,
-  "s2_q2": 8.15,
-  "s2_rinde": 9.05,
-  "s3_fold": 11.3,
-  "s3_lift": 12.1,
-  "s3_aqui": 13.0,
-  "s3_dios": 13.6,
-  "s3_walk": 13.3,
-  "s4_preso": 17.6,
-  "s4_med": 19.0,
-  "s4_pap": 22.3,
-  "s4_mark": 22.9,
-  "s5_word": 26.1,
-  "s5_under": 27.15,
-  "s5_circle": 27.75,
-  "s5_drop": 29.0,
-  "s6_tienes": 32.0,
-  "s6_b": 33.67,
-  "s6_sirve": 33.85,
-  "s6_give": 34.4,
-  "s6_c": 36.33,
-  "s6_corazon": 37.5,
-  "s7_descansar": 43.2,
-  "s7_tiempos": 45.4,
-  "s8_logo": 48.05,
-  "s8_hoy": 48.95,
-  "s8_comunidad": 49.55
+  "hook_strike": 1.81,
+  "hook_rip": 2.21,
+  "hook_title": 2.56,
+  "s2_card": 4.71,
+  "s2_stamp": 5.06,
+  "s2_back": 5.18,
+  "s2_q1": 5.25,
+  "s2_q2": 6.11,
+  "s2_rinde": 7.41,
+  "s3_fold": 9.69,
+  "s3_lift": 10.29,
+  "s3_aqui": 11.48,
+  "s3_dios": 12.44,
+  "s3_walk": 12.96,
+  "s4_preso": 15.61,
+  "s4_med": 16.13,
+  "s4_pap": 17.91,
+  "s4_mark": 18.61,
+  "s5_word": 21.1,
+  "s5_under": 22.36,
+  "s5_circle": 23.16,
+  "s5_drop": 24.3,
+  "s6_tienes": 28.26,
+  "s6_b": 29.17,
+  "s6_sirve": 29.32,
+  "s6_give": 30.06,
+  "s6_c": 31.17,
+  "s6_corazon": 33.51,
+  "s7_descansar": 40.68,
+  "s7_tiempos": 44.78,
+  "s8_logo": 46.91,
+  "s8_hoy": 48.51,
+  "s8_comunidad": 49.56
  },
  "scenes": [
   {
    "name": "hook",
-   "start": 0
+   "start": 0.0
   },
   {
    "name": "resignacion",
-   "start": 4
+   "start": 3.86
   },
   {
    "name": "contento",
-   "start": 11
+   "start": 9.64
   },
   {
    "name": "pablo",
-   "start": 16
+   "start": 14.22
   },
   {
    "name": "aprendido",
-   "start": 26
+   "start": 20.95
   },
   {
    "name": "practica",
-   "start": 31
+   "start": 26.68
   },
   {
    "name": "jardin",
-   "start": 39
+   "start": 37.1
   },
   {
    "name": "cierre",
-   "start": 48
+   "start": 46.81
   }
  ],
- "voz": false
+ "voz": true
 }

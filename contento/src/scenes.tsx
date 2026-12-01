@@ -593,11 +593,16 @@ export const Practica: React.FC<P> = ({from}) => {
           <div style={{...H, fontSize: 96, color: C.paper}}>
             <Words text="Confía a Dios" d={c + 6} />
           </div>
-          <div style={{fontFamily: F.script, fontSize: 124, color: C.blush, lineHeight: 1.1, position: 'relative', display: 'inline-block', whiteSpace: 'nowrap'}}>
-            <Write d={Math.max(c + 16, hz - 14)} dur={20}>lo que hay en tu corazón</Write>
-            <svg width={120} height={110} viewBox="0 0 120 110" style={{...abs, right: -100, top: -40, overflow: 'visible'}}>
-              <Draw d="M60 100 C20 70 4 46 8 28 C12 8 40 2 60 26 C80 2 108 8 112 28 C116 46 100 70 60 100Z" start={hz + 4} dur={12} sw={7} color={C.gold} />
-            </svg>
+          <div style={{fontFamily: F.script, fontSize: 122, color: C.blush, lineHeight: 1.08, maxWidth: 860}}>
+            <div>
+              <Write d={Math.max(c + 16, hz - 22)} dur={14}>lo que hay en tu</Write>
+            </div>
+            <div style={{position: 'relative', display: 'inline-block', whiteSpace: 'nowrap'}}>
+              <Write d={Math.max(c + 26, hz - 10)} dur={16}>corazón</Write>
+              <svg width={96} height={90} viewBox="0 0 120 110" style={{...abs, right: -112, top: 16, overflow: 'visible'}}>
+                <Draw d="M60 100 C20 70 4 46 8 28 C12 8 40 2 60 26 C80 2 108 8 112 28 C116 46 100 70 60 100Z" start={Math.max(c + 38, hz + 4)} dur={12} sw={7} color={C.gold} />
+              </svg>
+            </div>
           </div>
         </div>
       </>
