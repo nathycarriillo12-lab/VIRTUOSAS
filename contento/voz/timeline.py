@@ -21,11 +21,11 @@ EVENTS = {
  # 1 · gancho
  'hook_strip': ('abs', 0.05), 'hook_strike': ('a1_resignarte', 0.0), 'hook_rip': ('a1_resignarte', 0.4), 'hook_title': ('a1_resignarte', 0.75),
  # 2 · resignación (calle → tarjeta → reverso del sobre → rostro)
- 's2_card': ('E:b1', -0.45), 's2_stamp': ('E:b1', -0.1), 's2_back': ('L:b2', -0.12), 's2_q1': ('b2_ya', -0.05), 's2_q2': ('b2_esto', -0.05), 's2_rinde': ('L:b3', -0.12),
+ 's2_card': ('E:b1', 0.1), 's2_stamp': ('E:b1', 0.5), 's2_back': ('L:b2', -0.12), 's2_q1': ('b2_ya', -0.05), 's2_q2': ('b2_esto', -0.05), 's2_rinde': ('L:b3', -0.12),
  # 3 · contentamiento
- 's3_fold': ('L:c1', -0.1), 's3_lift': ('L:c1', 0.5), 's3_aqui': ('c2_aqui', -0.08), 's3_dios': ('c2_dios', -0.1), 's3_walk': ('E:c2', -0.6),
+ 's3_fold': ('L:c1', -0.1), 's3_lift': ('L:c1', 0.5), 's3_aqui': ('c2_aqui', -0.08), 's3_dios': ('c2_dios', -0.1), 's3_walk': ('E:c2', 0.15),
  # 4 · Pablo bajo custodia (Hch 28)
- 's4_preso': ('d1_preso', 0.0), 's4_med': ('E:d1', 0.15), 's4_pap': ('d2_cualquiera', -0.45), 's4_mark': ('d2_cualquiera', 0.25),
+ 's4_preso': ('d1_preso', 0.0), 's4_med': ('E:d1', 0.3), 's4_pap': ('d2_cualquiera', -0.45), 's4_mark': ('d2_cualquiera', 0.25),
  # 5 · aprendido → gota de tinta
  's5_word': ('L:e1', -0.15), 's5_under': ('E:e1', -0.15), 's5_circle': ('e2_aprendio', 0.05), 's5_drop': ('L:e3', 0.05),
  # 6 · tres microescenas
@@ -113,7 +113,7 @@ else:
     L0 = lambda i: LB[i]['start']
     starts = [0.0, max(L0('b1') - 0.15, events['hook_title'] + 1.3), L0('c1') - 0.15, L0('d1') - 0.2,
               L0('e1') - 0.3, L0('f1') - 0.25, L0('g1') - 0.2, L0('h1') - 0.4]
-    duration = round(lines[-1]['end'] + 2.6, 3)
+    duration = round(lines[-1]['end'] + 4.9, 3)   # CTA «COMUNIDAD» visible ≥ 4 s
 out = {'mode': mode, 'duration': duration, 'lines': lines, 'cues': cues, 'events': events,
        'scenes': [{'name': n, 'start': round(t, 3)} for n, t in zip(SCENES, starts)], 'voz': mode == 'real'}
 json.dump(out, open('src/timeline.json', 'w'), ensure_ascii=False, indent=1)

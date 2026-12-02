@@ -8,7 +8,7 @@ import timeline from './timeline.json';
 export const VOLUMEN = {musica: 1, efectos: 1, voz: 1};
 
 type Tr = 'cut' | 'whipLeft' | 'whipUp' | 'tear' | 'iris' | 'zoom' | 'fade' | 'page';
-const TR = 10;
+const TR = 14;
 const MAP: Record<string, [React.FC<{from: number}>, Tr]> = {
   hook: [S.Hook, 'cut'],
   resignacion: [S.Resignacion, 'whipLeft'],

@@ -1,7 +1,7 @@
 import React from 'react';
 import {Easing, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {Bust, PROTA} from './char';
-import {C, Circled, CL, Draw, ease, F, Full, Lined, Mark, Reveal, spr, Stamp, vc, vev, vs, Words, Write} from './lib';
+import {C, Circled, CL, Draw, ease, F, Full, Lined, Mark, Reveal, spr, Stamp, textWidth, vc, vev, vs, Words, Write} from './lib';
 import {Sprig} from './props';
 import {Chain, Community, Envelope, Garden, Kitchen, Notice, PabloWriting, PaperArch, Papyrus, PrayerRoom, RomanRoom, Soldier, Street, Table, Walker} from './world';
 
@@ -397,7 +397,7 @@ export const Pablo: React.FC<P> = ({from}) => {
               </Mark>
             </Reveal>{' '}
             <Words text="a contentarme," d={7} stagger={2} />{' '}
-            <Words text="cualquiera que sea mi situación»." d={Q('d2_cualquiera', from) - pap - 3} stagger={3} />
+            <Words text="cualquiera que sea mi situación»." d={Q('d2_cualquiera', from) - pap - 3} stagger={4} />
           </div>
         </div>
       </Full>
@@ -510,11 +510,14 @@ export const Aprendido: React.FC<P> = ({from}) => {
   );
 };
 
+/** «lo que hay en tu corazón» en una línea: tamaño medido con la fuente ya cargada para ocupar el ancho seguro (900 px) */
+const confiaSize = () => Math.min(124, Math.floor((100 * 900) / Math.max(1, textWidth('lo que hay en tu corazón', '400 100px Allura'))));
+
 // ═════════════ 6 · APLICACIÓN PRÁCTICA — tres microescenas (8 s) ═════════════
 const TornBand: React.FC<{at: number}> = ({at}) => {
   const f = useCurrentFrame();
-  const p = interpolate(f, [at - 6, at + 6], [-1700, 1700], CL);
-  if (f < at - 6 || f > at + 6) return null;
+  const p = interpolate(f, [at - 9, at + 9], [-1700, 1700], {...CL, easing: Easing.inOut(Easing.sin)});
+  if (f < at - 9 || f > at + 9) return null;
   return (
     <div
       style={{
@@ -589,20 +592,15 @@ export const Practica: React.FC<P> = ({from}) => {
         <div style={{...abs, inset: 0, transformOrigin: '540px 1300px', transform: `scale(${interpolate(f, [c, c + 120], [1.0, 1.08], CL)})`}}>
           <PrayerRoom f={f + from} />
         </div>
-        <div style={T(110)}>
-          <div style={{...H, fontSize: 96, color: C.paper}}>
+        <div style={{...abs, left: 80, right: 80, top: 92}}>
+          <div style={{...H, fontSize: 100, color: C.paper, position: 'relative', display: 'inline-block'}}>
             <Words text="Confía a Dios" d={c + 6} />
+            <svg width={78} height={72} viewBox="0 0 120 110" style={{...abs, right: -100, top: 22, overflow: 'visible'}}>
+              <Draw d="M60 100 C20 70 4 46 8 28 C12 8 40 2 60 26 C80 2 108 8 112 28 C116 46 100 70 60 100Z" start={Math.max(c + 50, hz + 8)} dur={14} sw={8} color={C.gold} />
+            </svg>
           </div>
-          <div style={{fontFamily: F.script, fontSize: 122, color: C.blush, lineHeight: 1.08, maxWidth: 860}}>
-            <div>
-              <Write d={Math.max(c + 16, hz - 22)} dur={14}>lo que hay en tu</Write>
-            </div>
-            <div style={{position: 'relative', display: 'inline-block', whiteSpace: 'nowrap'}}>
-              <Write d={Math.max(c + 26, hz - 10)} dur={16}>corazón</Write>
-              <svg width={96} height={90} viewBox="0 0 120 110" style={{...abs, right: -112, top: 16, overflow: 'visible'}}>
-                <Draw d="M60 100 C20 70 4 46 8 28 C12 8 40 2 60 26 C80 2 108 8 112 28 C116 46 100 70 60 100Z" start={Math.max(c + 38, hz + 4)} dur={12} sw={7} color={C.gold} />
-              </svg>
-            </div>
+          <div style={{whiteSpace: 'nowrap', fontFamily: F.script, fontSize: confiaSize(), color: C.blush, lineHeight: 1.2, marginTop: 4}}>
+            <Write d={Math.max(c + 18, hz - 24)} dur={30}>lo que hay en tu corazón</Write>
           </div>
         </div>
       </>
@@ -647,12 +645,12 @@ export const Jardin: React.FC<P> = ({from}) => {
           </Stamp>
         </div>
         <div style={{...H, fontSize: 70, marginTop: 8}}>
-          <Words text="cuando no entiendo" d={ds + 12} stagger={3} />
+          <Words text="cuando no entiendo" d={ds + 16} stagger={4} />
         </div>
         <div style={{fontFamily: F.script, fontSize: 150, color: C.plum, lineHeight: 1.05, position: 'relative', display: 'inline-block'}}>
-          <Write d={ti} dur={16}>sus tiempos.</Write>
+          <Write d={ti} dur={24}>sus tiempos.</Write>
           <svg width={620} height={40} style={{...abs, left: 0, top: 150, overflow: 'visible'}}>
-            <Draw d="M0 20 Q150 4 300 18 T 600 12" start={ti + 12} dur={9} sw={8} color={C.gold} />
+            <Draw d="M0 20 Q150 4 300 18 T 600 12" start={ti + 22} dur={14} sw={8} color={C.gold} />
           </svg>
         </div>
       </div>

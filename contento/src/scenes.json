@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "total": 1551,
+ "total": 1910,
  "scenes": [
   {
    "name": "hook",
@@ -10,37 +10,37 @@
   {
    "name": "resignacion",
    "from": 116,
-   "dur": 173
+   "dur": 242
   },
   {
    "name": "contento",
-   "from": 289,
-   "dur": 138
+   "from": 358,
+   "dur": 162
   },
   {
    "name": "pablo",
-   "from": 427,
-   "dur": 201
+   "from": 520,
+   "dur": 270
   },
   {
    "name": "aprendido",
-   "from": 628,
-   "dur": 172
+   "from": 790,
+   "dur": 220
   },
   {
    "name": "practica",
-   "from": 800,
-   "dur": 313
+   "from": 1010,
+   "dur": 368
   },
   {
    "name": "jardin",
-   "from": 1113,
-   "dur": 291
+   "from": 1378,
+   "dur": 316
   },
   {
    "name": "cierre",
-   "from": 1404,
-   "dur": 147
+   "from": 1694,
+   "dur": 216
   }
  ]
 }
