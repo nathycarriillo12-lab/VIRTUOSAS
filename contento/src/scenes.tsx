@@ -516,8 +516,8 @@ const confiaSize = () => Math.min(124, Math.floor((100 * 900) / Math.max(1, text
 // ═════════════ 6 · APLICACIÓN PRÁCTICA — tres microescenas (8 s) ═════════════
 const TornBand: React.FC<{at: number}> = ({at}) => {
   const f = useCurrentFrame();
-  const p = interpolate(f, [at - 9, at + 9], [-1700, 1700], {...CL, easing: Easing.inOut(Easing.sin)});
-  if (f < at - 9 || f > at + 9) return null;
+  const p = interpolate(f, [at - 7, at + 7], [-1700, 1700], {...CL, easing: Easing.inOut(Easing.sin)});
+  if (f < at - 7 || f > at + 7) return null;
   return (
     <div
       style={{
@@ -648,9 +648,9 @@ export const Jardin: React.FC<P> = ({from}) => {
           <Words text="cuando no entiendo" d={ds + 16} stagger={4} />
         </div>
         <div style={{fontFamily: F.script, fontSize: 150, color: C.plum, lineHeight: 1.05, position: 'relative', display: 'inline-block'}}>
-          <Write d={ti} dur={24}>sus tiempos.</Write>
+          <Write d={ti} dur={18}>sus tiempos.</Write>
           <svg width={620} height={40} style={{...abs, left: 0, top: 150, overflow: 'visible'}}>
-            <Draw d="M0 20 Q150 4 300 18 T 600 12" start={ti + 22} dur={14} sw={8} color={C.gold} />
+            <Draw d="M0 20 Q150 4 300 18 T 600 12" start={ti + 16} dur={11} sw={8} color={C.gold} />
           </svg>
         </div>
       </div>

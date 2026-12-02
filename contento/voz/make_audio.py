@@ -124,7 +124,7 @@ FX=[('hook_strip',thud()),('hook_strike',marker(.22,.06)),('hook_rip',rip()),('h
     ('s3_fold',paper(.28,.05)),('s3_lift',chime()),('s3_aqui',pop(.07)),('s3_dios',pencil(.6,.04)),
     ('s4_preso',clink()),('s4_med',paper(.3,.04)),('s4_pap',paper(.35,.06)),('s4_mark',marker()),
     ('s5_word',pop(.09,640)),('s5_under',pencil(.32,.05)),('s5_circle',pencil(.48,.05)),('s5_drop',drip()),
-    ('s6_tienes',marker(.3,.035)),('s6_b',rip(.3,.07)),('s6_sirve',stamp(.1)),('s6_give',paper(.3,.045)),('s6_c',rip(.3,.07)),('s6_corazon',pencil(.5,.04)),
+    ('s6_tienes',marker(.3,.035)),('s6_b',rip(.3,.04)),('s6_sirve',stamp(.06)),('s6_give',paper(.3,.045)),('s6_c',rip(.3,.04)),('s6_corazon',pencil(.5,.04)),
     ('s7_descansar',pop(.07)),('s7_tiempos',pencil(.5,.035)),('s8_logo',paper(.35,.06)),('s8_comunidad',pop(.08))]
 # ambiente muy discreto en la casa romana: rumor de patio filtrado
 a0,a1=SC['pablo'],SC['aprendido']
