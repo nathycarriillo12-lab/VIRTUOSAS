@@ -394,7 +394,7 @@ export const Confianza: React.FC<P> = ({from}) => {
     );
   }
   const g = f - ve;
-  const s2 = lineSize('También durante la espera', '400 {s}px Allura', 130, 880);
+  const s2 = lineSize('también durante la espera', '400 {s}px Allura', 130, 880);
   const t1 = fit(E('c_titulo', from), 10, len);
   const t2 = fit(E('c_espera', from), 28, len);
   return (
@@ -410,7 +410,7 @@ export const Confianza: React.FC<P> = ({from}) => {
           </svg>
         </div>
         <div style={{whiteSpace: 'nowrap', fontFamily: F.script, fontSize: s2, color: C.blush, lineHeight: 1.2, marginTop: 4}}>
-          <Write d={t2} dur={28}>También durante la espera</Write>
+          <Write d={t2} dur={28}>también durante la espera</Write>
         </div>
       </div>
     </Full>

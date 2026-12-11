@@ -37,3 +37,6 @@ La versión anterior del montaje se conserva en `src/scenes_v1.tsx.txt` y `out/V
 
 ## Render
 `SCALE=0.5 ./render.sh out/REVISION.mp4` (vista previa) · `./render.sh out/FINAL.mp4` (final, ~4 min).
+
+## v3
+Corrección ortográfica visual: en la escena 7 la «T» mayúscula de Allura tenía un adorno sobre la «a» que parecía una segunda tilde; ahora se escribe «también durante la espera» (solo tilde en la «é»). Mismo montaje, voz y audio que v2. Archivo: `out/VIRTUOSAS_Reel3_Contentamiento_FINAL_v3.mp4`.
