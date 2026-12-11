@@ -1,0 +1,143 @@
+{
+ "fuente": "voz/original/VIRTUOSAS_03_v2_ORIGINAL.m4a — tiempos en la grabación original (s)",
+ "nota": "En la grabación dice «No necesitas todo lo que anhelas…» (sin «tener»).",
+ "pausas": [
+  [
+   4.31,
+   6.44,
+   0.85
+  ],
+  [
+   20.22,
+   21.4,
+   0.65
+  ],
+  [
+   29.73,
+   31.5,
+   1.1
+  ],
+  [
+   41.45,
+   43.41,
+   0.7
+  ],
+  [
+   53.49,
+   55.29,
+   0.7
+  ],
+  [
+   63.75,
+   65.73,
+   0.7
+  ]
+ ],
+ "lines": {
+  "s1": [
+   0.93,
+   4.31
+  ],
+  "s2a": [
+   6.415,
+   8.2
+  ],
+  "s2b": [
+   8.23,
+   9.55
+  ],
+  "s2c": [
+   9.82,
+   12.62
+  ],
+  "s3": [
+   13.4,
+   20.22
+  ],
+  "s4a": [
+   21.38,
+   24.19
+  ],
+  "s4b": [
+   24.425,
+   25.67
+  ],
+  "s4c": [
+   26.12,
+   29.73
+  ],
+  "s5a": [
+   31.47,
+   33.12
+  ],
+  "s5b": [
+   33.37,
+   34.93
+  ],
+  "s5c": [
+   35.17,
+   38.58
+  ],
+  "s5d": [
+   38.92,
+   41.45
+  ],
+  "s6a": [
+   43.39,
+   47.05
+  ],
+  "s6b": [
+   47.18,
+   53.49
+  ],
+  "s7a": [
+   55.265,
+   58.98
+  ],
+  "s7b": [
+   59.1,
+   63.75
+  ],
+  "s8a": [
+   65.705,
+   69.67
+  ],
+  "s8b": [
+   69.87,
+   71.43
+  ],
+  "s8c": [
+   71.705,
+   72.89
+  ]
+ },
+ "cues": {
+  "s1_avanzan": 2.95,
+  "s1_menos": 3.55,
+  "s2_puerta": 8.5,
+  "s2_respuesta": 11.75,
+  "s3_esperando": 16.05,
+  "s3_cambie": 16.95,
+  "s3_vida": 18.4,
+  "s3_comienza": 19.55,
+  "s4_dificiles": 23.3,
+  "s4_aprendido": 26.6,
+  "s4_cualquiera": 27.9,
+  "s5_aprendido": 34.3,
+  "s5_contentamiento": 35.95,
+  "s5_confiar": 40.55,
+  "s6_anhelar": 44.6,
+  "s6_duele": 46.55,
+  "s6_permitir": 48.15,
+  "s6_vivir": 50.95,
+  "s6_delante": 52.55,
+  "s7_orando": 56.1,
+  "s7_esperando": 57.15,
+  "s7_suenos": 58.55,
+  "s7_descansar": 60.1,
+  "s7_manos": 62.85,
+  "s8_proposito": 68.95,
+  "s8_juntas": 70.6,
+  "s8_comunidad": 72.2
+ }
+}

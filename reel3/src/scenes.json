@@ -1,0 +1,46 @@
+{
+ "fps": 30,
+ "total": 2080,
+ "scenes": [
+  {
+   "name": "gancho",
+   "from": 0,
+   "dur": 128
+  },
+  {
+   "name": "esperas",
+   "from": 128,
+   "dur": 209
+  },
+  {
+   "name": "pausa",
+   "from": 337,
+   "dur": 224
+  },
+  {
+   "name": "pablo",
+   "from": 561,
+   "dur": 281
+  },
+  {
+   "name": "aprende",
+   "from": 842,
+   "dur": 320
+  },
+  {
+   "name": "proposito",
+   "from": 1162,
+   "dur": 323
+  },
+  {
+   "name": "confianza",
+   "from": 1485,
+   "dur": 275
+  },
+  {
+   "name": "cierre",
+   "from": 1760,
+   "dur": 320
+  }
+ ]
+}

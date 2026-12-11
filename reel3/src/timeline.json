@@ -1,0 +1,216 @@
+{
+ "duration": 69.34,
+ "lines": [
+  {
+   "id": "s1",
+   "text": "¿Alguna vez has sentido que todos avanzan… menos tú?",
+   "start": 0.3,
+   "end": 3.68
+  },
+  {
+   "id": "s2a",
+   "text": "Una respuesta que no llegó.",
+   "start": 4.505,
+   "end": 6.29
+  },
+  {
+   "id": "s2b",
+   "text": "Una puerta que se cerró.",
+   "start": 6.32,
+   "end": 7.64
+  },
+  {
+   "id": "s2c",
+   "text": "Una oración que parece seguir esperando respuesta.",
+   "start": 7.91,
+   "end": 10.71
+  },
+  {
+   "id": "s3",
+   "text": "Y sin darnos cuenta, podemos comenzar a vivir esperando que algo cambie para sentir que nuestra vida finalmente comienza.",
+   "start": 11.49,
+   "end": 18.31
+  },
+  {
+   "id": "s4a",
+   "text": "Pablo también conoció circunstancias difíciles.",
+   "start": 18.94,
+   "end": 21.75
+  },
+  {
+   "id": "s4b",
+   "text": "Y aun así, escribió:",
+   "start": 21.985,
+   "end": 23.23
+  },
+  {
+   "id": "s4c",
+   "text": "“He aprendido a contentarme, cualquiera que sea mi situación”.",
+   "start": 23.68,
+   "end": 27.29
+  },
+  {
+   "id": "s5a",
+   "text": "No dijo que todo fuera fácil.",
+   "start": 28.36,
+   "end": 30.01
+  },
+  {
+   "id": "s5b",
+   "text": "Dijo que había aprendido.",
+   "start": 30.26,
+   "end": 31.82
+  },
+  {
+   "id": "s5c",
+   "text": "Porque el contentamiento no aparece de un día para otro;",
+   "start": 32.06,
+   "end": 35.47
+  },
+  {
+   "id": "s5d",
+   "text": "se forma mientras aprendemos a confiar en Dios.",
+   "start": 35.81,
+   "end": 38.34
+  },
+  {
+   "id": "s6a",
+   "text": "No significa dejar de anhelar, ni fingir que nada duele.",
+   "start": 39.02,
+   "end": 42.68
+  },
+  {
+   "id": "s6b",
+   "text": "Significa no permitir que lo que todavía no llega te impida vivir lo que Dios ya puso delante de ti.",
+   "start": 42.81,
+   "end": 49.12
+  },
+  {
+   "id": "s7a",
+   "text": "Puedes seguir orando, seguir esperando y seguir teniendo sueños.",
+   "start": 49.795,
+   "end": 53.51
+  },
+  {
+   "id": "s7b",
+   "text": "Pero también puedes descansar, porque tu presente sigue estando en las manos de Dios.",
+   "start": 53.63,
+   "end": 58.28
+  },
+  {
+   "id": "s8a",
+   "text": "No necesitas tener todo lo que anhelas para comenzar a vivir con propósito.",
+   "start": 58.955,
+   "end": 62.92
+  },
+  {
+   "id": "s8b",
+   "text": "Aquí caminamos juntas.",
+   "start": 63.12,
+   "end": 64.68
+  },
+  {
+   "id": "s8c",
+   "text": "Comenta COMUNIDAD.",
+   "start": 64.955,
+   "end": 66.14
+  }
+ ],
+ "cues": {
+  "s1_avanzan": 2.32,
+  "s1_menos": 2.92,
+  "s2_puerta": 6.59,
+  "s2_respuesta": 9.84,
+  "s3_esperando": 14.14,
+  "s3_cambie": 15.04,
+  "s3_vida": 16.49,
+  "s3_comienza": 17.64,
+  "s4_dificiles": 20.86,
+  "s4_aprendido": 24.16,
+  "s4_cualquiera": 25.46,
+  "s5_aprendido": 31.19,
+  "s5_contentamiento": 32.84,
+  "s5_confiar": 37.44,
+  "s6_anhelar": 40.23,
+  "s6_duele": 42.18,
+  "s6_permitir": 43.78,
+  "s6_vivir": 46.58,
+  "s6_delante": 48.18,
+  "s7_orando": 50.63,
+  "s7_esperando": 51.68,
+  "s7_suenos": 53.08,
+  "s7_descansar": 54.63,
+  "s7_manos": 57.38,
+  "s8_proposito": 62.2,
+  "s8_juntas": 63.85,
+  "s8_comunidad": 65.45
+ },
+ "events": {
+  "g_fotos": 0.0,
+  "g_q1": 0.3,
+  "g_q2": 1.97,
+  "g_q3": 2.82,
+  "e_card": 4.255,
+  "e_stamp": 5.555,
+  "e_medio": 6.17,
+  "e_rostro": 7.76,
+  "p_vida": 16.39,
+  "p_comienza": 17.54,
+  "p_titulo": 18.41,
+  "pa_preso": 20.86,
+  "pa_medio": 21.785,
+  "pa_papiro": 23.53,
+  "pa_mark": 24.16,
+  "a_biblia": 28.96,
+  "a_aprendido": 31.09,
+  "a_titulo": 32.64,
+  "a_confiar": 35.81,
+  "v_cuaderno": 38.72,
+  "v_servir": 42.56,
+  "v_dar": 44.38,
+  "v_cafe": 46.23,
+  "v_delante": 48.08,
+  "c_titulo": 50.195,
+  "c_espera": 51.58,
+  "c_descansar": 54.53,
+  "f_proposito": 62.0,
+  "f_juntas": 63.07,
+  "f_logo": 64.74,
+  "f_cta": 65.055
+ },
+ "scenes": [
+  {
+   "name": "gancho",
+   "start": 0.0
+  },
+  {
+   "name": "esperas",
+   "start": 4.255
+  },
+  {
+   "name": "pausa",
+   "start": 11.24
+  },
+  {
+   "name": "pablo",
+   "start": 18.69
+  },
+  {
+   "name": "aprende",
+   "start": 28.06
+  },
+  {
+   "name": "proposito",
+   "start": 38.72
+  },
+  {
+   "name": "confianza",
+   "start": 49.495
+  },
+  {
+   "name": "cierre",
+   "start": 58.655
+  }
+ ],
+ "voz": true
+}

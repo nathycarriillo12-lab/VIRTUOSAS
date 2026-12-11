@@ -1,0 +1,74 @@
+[
+ {
+  "family": "Playfair Display",
+  "style": "italic",
+  "weight": "400",
+  "file": "PlayfairDisplay-italic-400.ttf"
+ },
+ {
+  "family": "Playfair Display",
+  "style": "italic",
+  "weight": "500",
+  "file": "PlayfairDisplay-italic-500.ttf"
+ },
+ {
+  "family": "Playfair Display",
+  "style": "normal",
+  "weight": "400",
+  "file": "PlayfairDisplay-normal-400.ttf"
+ },
+ {
+  "family": "Playfair Display",
+  "style": "normal",
+  "weight": "500",
+  "file": "PlayfairDisplay-normal-500.ttf"
+ },
+ {
+  "family": "Playfair Display",
+  "style": "normal",
+  "weight": "600",
+  "file": "PlayfairDisplay-normal-600.ttf"
+ },
+ {
+  "family": "DM Sans",
+  "style": "normal",
+  "weight": "400",
+  "file": "DMSans-normal-400.ttf"
+ },
+ {
+  "family": "DM Sans",
+  "style": "normal",
+  "weight": "500",
+  "file": "DMSans-normal-500.ttf"
+ },
+ {
+  "family": "DM Sans",
+  "style": "normal",
+  "weight": "600",
+  "file": "DMSans-normal-600.ttf"
+ },
+ {
+  "family": "Allura",
+  "style": "normal",
+  "weight": "400",
+  "file": "Allura-normal-400.ttf"
+ },
+ {
+  "family": "Caveat",
+  "style": "normal",
+  "weight": "500",
+  "file": "Caveat-normal-500.ttf"
+ },
+ {
+  "family": "Caveat",
+  "style": "normal",
+  "weight": "600",
+  "file": "Caveat-normal-600.ttf"
+ },
+ {
+  "family": "Caveat",
+  "style": "normal",
+  "weight": "700",
+  "file": "Caveat-normal-700.ttf"
+ }
+]
