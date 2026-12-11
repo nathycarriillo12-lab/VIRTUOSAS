@@ -12,8 +12,8 @@ const TR = 10;
 const MAP: Record<string, [React.FC<{from: number}>, Tr]> = {
   gancho: [S.Gancho, 'cut'],
   esperas: [S.Esperas, 'whipLeft'],
-  pausa: [S.Pausa, 'zoom'],
-  pablo: [S.Pablo, 'page'],
+  pausa: [S.Pausa, 'cut'],
+  pablo: [S.Pablo, 'fade'],
   aprende: [S.Aprende, 'cut'],
   proposito: [S.Proposito, 'iris'],
   confianza: [S.Confianza, 'fade'],

@@ -3,7 +3,20 @@
 1080×1920 · 30 fps · H.264 · 69,3 s (la narración procesada dura 66,6 s; se priorizó la voz sobre la duración objetivo).
 Misma identidad de la serie: personajes, escenarios y componentes reutilizados de `contento/` (`src/char.tsx`, `src/props.tsx`, `src/world.tsx`, `src/lib.tsx`).
 
-## Escenas (`src/scenes.tsx`)
+## Reedición visual v2 (`out/VIRTUOSAS_Reel3_Contentamiento_FINAL_v2.mp4`)
+Guion, voz y limpieza de audio idénticos a la v1. Cambia la narrativa visual (`src/scenes.tsx`, composiciones nuevas en `src/world2.tsx`):
+1. Teléfono con publicaciones de amigas → primer plano de su rostro iluminado por la pantalla. Texto: la pregunta.
+2. Manos con la carta (sello NO SELECCIONADA) → reacción contenida en la calle. Texto: «Una puerta que se cerró.»
+3. Travelling por la calle con pájaros → travelling cercano en «…finalmente comienza». Texto: «esperando que algo cambie…»
+4. Pablo con gradación sepia (general → medio → papiro). Texto: solo Filipenses 4:11.
+5. El papiro se funde en su Biblia (mismo versículo resaltado) → sala de día → plano cercano. Texto: «El contentamiento / también se aprende».
+6. Sirviendo con otras → café de la mañana → riega una planta que florece. Texto: «Lo que Dios ya puso / delante de ti».
+7. Biblia bajo la lámpara → rostro nocturno → ventana abierta. Texto: «Confía en Dios / También durante la espera».
+8. Amigas caminando → logotipo. Texto: «Aquí caminamos juntas» · «Comenta COMUNIDAD».
+Regla de escritura (`fit()`): toda animación de texto termina ≥ 0,4 s antes del corte de su plano; si no cabe, empieza antes (nunca se acelera).
+La versión anterior del montaje se conserva en `src/scenes_v1.tsx.txt` y `out/VIRTUOSAS_Reel3_Contentamiento_FINAL.mp4`.
+
+## Escenas v1 (`src/scenes_v1.tsx.txt`)
 1. Gancho — la protagonista mira fotos de amigas celebrando; «¿Alguna vez has sentido que todos avanzan… menos tú?»
 2. Las esperas que duelen — tarjeta «Lo sentimos… NO SELECCIONADA», plano medio contenido, primer plano.
 3. La vida no está en pausa — camina por la calle; la cámara la acompaña; color y expresión cambian.

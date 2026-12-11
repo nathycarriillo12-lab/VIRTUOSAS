@@ -119,9 +119,8 @@ def drip(g=.09):
     return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*20)*g
 def stamp(g=.12):
     return thud(.12)+np.pad(paper(.12,.05),(0,int(.4*SR)-int(.12*SR)))
-FX=[('e_card',paper(.3,.05)),('e_stamp',stamp(.08)),('pa_preso',clink(.035)),('pa_papiro',paper(.35,.05)),('pa_mark',marker(.35,.03)),
-    ('a_aprendido',pencil(.5,.035)),('a_titulo',pop(.05)),('v_cuaderno',pencil(1.6,.03)),('v_servir',rip(.3,.035)),('v_dar',paper(.3,.035)),
-    ('v_cafe',rip(.3,.035)),('c_descansar',pencil(.4,.03)),('f_juntas',pop(.06)),('f_logo',paper(.3,.025)),('f_cta',pop(.07))]
+FX=[('e_stamp',stamp(.07)),('pa_preso',clink(.03)),('pa_papiro',paper(.35,.045)),('pa_mark',marker(.35,.028)),('a_titulo',pop(.045)),
+    ('v_cafe',rip(.3,.03)),('v_dar',paper(.3,.03)),('v_planta',rip(.3,.03)),('c_corazon',pencil(.4,.028)),('f_juntas',pop(.05)),('f_logo',paper(.3,.025))]
 for name,x in FX: add(sfx,EV[name],x,pan=rng.uniform(-.2,.2))
 # reverb
 ir_t=np.arange(int(2.6*SR))/SR; ir=np.stack([rng.standard_normal(len(ir_t))*np.exp(-ir_t*2.4) for _ in (0,1)],1)
