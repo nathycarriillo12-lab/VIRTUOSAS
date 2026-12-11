@@ -79,7 +79,7 @@ export const AGAR: Look = {
   socks: '#7D5A84',
 };
 
-export type Mood = 'neutral' | 'pensive' | 'soft' | 'smile' | 'laugh';
+export type Mood = 'neutral' | 'pensive' | 'soft' | 'smile' | 'laugh' | 'rest';
 const INK = '#2B1E26';
 const LIP = '#A0505F';
 
@@ -198,7 +198,7 @@ export const Head: React.FC<{
           <path d="M-15 -5 Q0 -15 15 -5" stroke={INK} strokeWidth={4.5} fill="none" strokeLinecap="round" />
           <path d="M-12 12 Q0 6 12 12" stroke={l.skinShade} strokeWidth={3} fill="none" strokeLinecap="round" />
         </>
-      ) : b > 0.5 ? (
+      ) : b > 0.5 || mood === 'rest' ? (
         <path d="M-14 2 Q0 10 14 2" stroke={INK} strokeWidth={4.5} fill="none" strokeLinecap="round" />
       ) : (
         <>
@@ -218,7 +218,7 @@ export const Head: React.FC<{
       <path d="M-26 64 Q0 102 26 64 Q0 72 -26 64Z" fill={LIP} />
     ) : mood === 'smile' ? (
       <path d="M-22 68 Q0 90 22 68" stroke={LIP} strokeWidth={5} fill="none" strokeLinecap="round" />
-    ) : mood === 'soft' ? (
+    ) : mood === 'soft' || mood === 'rest' ? (
       <path d="M-15 72 Q0 82 15 72" stroke={LIP} strokeWidth={5} fill="none" strokeLinecap="round" />
     ) : mood === 'pensive' ? (
       <path d="M-13 77 Q0 73 13 77" stroke={LIP} strokeWidth={5} fill="none" strokeLinecap="round" />
@@ -323,7 +323,7 @@ export const Seated: React.FC<{
   /** 0 = postura normal · 1 = hombros encogidos y cabeza hundida (desánimo) */
   shrug?: number;
   /** qué sostiene: taza (por defecto) o Biblia abierta sobre las piernas */
-  hold?: 'mug' | 'bible';
+  hold?: 'mug' | 'bible' | 'pray' | 'phone' | 'lap';
 }> = ({l, f, mood = 'neutral', look, seed = 0, mug = '#FFFCFA', tilt = 0, shrug = 0, hold = 'mug'}) => {
   const br = 1 + 0.008 * Math.sin((f + seed) / 20);
   const sh = 22 * shrug;
@@ -357,8 +357,8 @@ export const Seated: React.FC<{
           </g>
         ) : null}
         {/* brazos */}
-        <path d={hold === 'bible' ? `M-145 ${225 - sh} C-182 ${300 - sh} -200 420 -205 520` : `M-145 ${225 - sh} C-182 ${300 - sh} -186 380 -150 440 C-120 480 -80 490 -42 478`} stroke={l.sweater} strokeWidth={70} fill="none" strokeLinecap="round" />
-        <path d={hold === 'bible' ? `M145 ${225 - sh} C182 ${300 - sh} 186 420 150 500 C130 530 110 540 95 545` : `M145 ${225 - sh} C182 ${300 - sh} 186 380 150 440 C120 480 80 490 42 478`} stroke={l.sweater} strokeWidth={70} fill="none" strokeLinecap="round" />
+        <path d={hold === 'pray' ? `M-145 ${225 - sh} C-182 ${300 - sh} -170 420 -110 420 C-70 420 -40 380 -22 330` : hold === 'bible' ? `M-145 ${225 - sh} C-182 ${300 - sh} -200 420 -205 520` : `M-145 ${225 - sh} C-182 ${300 - sh} -186 380 -150 440 C-120 480 -80 490 -42 478`} stroke={l.sweater} strokeWidth={70} fill="none" strokeLinecap="round" />
+        <path d={hold === 'pray' ? `M145 ${225 - sh} C182 ${300 - sh} 170 420 110 420 C70 420 40 380 22 330` : hold === 'bible' ? `M145 ${225 - sh} C182 ${300 - sh} 186 420 150 500 C130 530 110 540 95 545` : `M145 ${225 - sh} C182 ${300 - sh} 186 380 150 440 C120 480 80 490 42 478`} stroke={l.sweater} strokeWidth={70} fill="none" strokeLinecap="round" />
         <path d="M-160 300 C-170 360 -165 400 -146 432" stroke={l.sweaterShade} strokeWidth={6} fill="none" strokeLinecap="round" />
         <path d="M160 300 C170 360 165 400 146 432" stroke={l.sweaterShade} strokeWidth={6} fill="none" strokeLinecap="round" />
         {hold === 'bible' ? (
@@ -373,6 +373,27 @@ export const Seated: React.FC<{
             <ellipse cx={95} cy={4} rx={34} ry={24} fill={l.skin} />
             <path d="M70 -6 L118 -8 M68 6 L120 6 M72 18 L116 18" stroke={l.skinShade} strokeWidth={3} strokeLinecap="round" />
             <ellipse cx={-205} cy={22} rx={24} ry={30} fill={l.skin} />
+          </g>
+        ) : null}
+        {hold === 'pray' ? (
+          <g transform={`translate(0 ${300 - sh * 0.5})`}>
+            <ellipse cx={-14} cy={0} rx={22} ry={44} fill={l.skin} transform="rotate(10 -14 0)" />
+            <ellipse cx={14} cy={0} rx={22} ry={44} fill={l.skinShade} transform="rotate(-10 14 0)" />
+            <path d="M0 -40 L0 40" stroke={l.skinShade} strokeWidth={3} />
+          </g>
+        ) : null}
+        {hold === 'phone' ? (
+          <g transform="translate(0 452)">
+            <rect x={-40} y={-66} width={80} height={140} rx={14} fill="#2B1E26" />
+            <rect x={-32} y={-56} width={64} height={116} rx={8} fill="#CFE0F0" opacity={0.85} />
+            <ellipse cx={-48} cy={18} rx={22} ry={27} fill={l.skin} />
+            <ellipse cx={48} cy={18} rx={22} ry={27} fill={l.skin} />
+          </g>
+        ) : null}
+        {hold === 'lap' ? (
+          <g transform="translate(0 470)">
+            <ellipse cx={-40} cy={18} rx={26} ry={22} fill={l.skin} />
+            <ellipse cx={40} cy={18} rx={26} ry={22} fill={l.skin} />
           </g>
         ) : null}
         {/* taza */}

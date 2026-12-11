@@ -1,14 +1,15 @@
 import React from 'react';
 import {Easing, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
-import {Bust, PROTA} from './char';
+
 import {C, Circled, CL, Draw, ease, F, Full, Lined, Mark, Reveal, spr, Stamp, textWidth, vc, vev, vs, Words, Write} from './lib';
-import {Room, Sprig} from './props';
-import {Chain, Community, Garden, Kitchen, Notice, PabloWriting, Papyrus, PrayerRoom, RomanRoom, Soldier, Street, Table, Walker} from './world';
-import {BiblePages, Birds, HandsLetter, PhoneFeed, WaterPlant} from './world2';
+import {Sprig} from './props';
+import {BiblePages, HandsLetter, PhoneFeed, WaterPlant} from './world2';
+import {Beach, Blanket, DepartureBoard, FlowerStall, OnBench, PaulHand, PlatformTicket, Porch, PotteryHands, PotteryStudio, RomeNight, Scroll, Station} from './world3';
 import timeline from './timeline.json';
 
 /*
- * VIRTUOSAS · Reel 3 — reedición visual (v2). Guion y voz intactos.
+ * VIRTUOSAS · Reel 3 — v4: escenarios propios (la estación de la espera). Guion, voz y tiempos intactos.
+ * La v2/v3 se conserva en scenes_v2.tsx.txt.
  * Cada escena tiene una función narrativa distinta, planos variados y UNA frase destacada.
  * Regla de escritura: todo texto animado termina ≥ HOLD fotogramas antes del corte de su plano (ver fit()).
  */
@@ -66,7 +67,7 @@ const Cam: React.FC<{k: number; x?: number; y?: number; origin: string; children
   <div style={{...abs, inset: 0, transformOrigin: origin, transform: `translate(${x}px, ${y}px) scale(${k})`}}>{children}</div>
 );
 
-// ═════════════ 1 · LA COMPARACIÓN: teléfono → rostro ═════════════
+// ═════════════ 1 · LA COMPARACIÓN: teléfono → el tren se va y ella se queda en el andén ═════════════
 export const Gancho: React.FC<P> = ({from}) => {
   const f = useCurrentFrame();
   const len = sceneLen(from);
@@ -74,10 +75,10 @@ export const Gancho: React.FC<P> = ({from}) => {
   const q3 = fit(E('g_q3', from), 20, len);
   const text = (
     <div style={{...abs, left: 90, right: 90, top: 150}}>
-      <div style={{...H, fontSize: 82, color: f < ro ? C.brown : C.paper, textShadow: f < ro ? GLOW : '0 4px 24px rgba(43,33,56,0.5)'}}>
+      <div style={{...H, fontSize: 82, color: f < ro ? C.brown : C.paper, textShadow: f < ro ? GLOW : '0 4px 24px rgba(43,33,56,0.6)'}}>
         <Words text="¿Alguna vez has sentido que todos avanzan…" d={E('g_q1', from)} stagger={3} />
       </div>
-      <div style={{fontFamily: F.script, fontSize: 190, color: f < ro ? C.plum : C.blush, lineHeight: 1.05, marginTop: 4}}>
+      <div style={{fontFamily: F.script, fontSize: 190, color: f < ro ? C.plum : C.blush, lineHeight: 1.05, marginTop: 4, textShadow: f < ro ? 'none' : '0 4px 24px rgba(43,33,56,0.6)'}}>
         <Write d={q3} dur={20}>menos tú?</Write>
       </div>
     </div>
@@ -95,24 +96,25 @@ export const Gancho: React.FC<P> = ({from}) => {
     );
   }
   const g = f - ro;
+  const tr = -2700 + 4200 * Math.pow(Math.min(1, g / (len - ro)), 1.5);
   return (
-    <Full style={{background: `radial-gradient(circle at 50% 75%, #6E5480 0%, #3A2E4C 70%)`}}>
-      <svg width={1080} height={1920} style={{...abs, inset: 0}}>
-        <g transform={`translate(540 ${1330 + g * 0.5}) scale(${interpolate(g, [0, 60], [2.35, 2.45], CL)})`}>
-          <Bust l={PROTA} f={f + from} mood={f < E('g_q3', from) ? 'smile' : 'pensive'} look={[0, 9]} />
-        </g>
-        <rect x={250} y={1760} width={580} height={200} rx={40} fill="#2B1E26" />
-      </svg>
-      <Full style={{background: 'radial-gradient(ellipse at 50% 100%, rgba(220,230,255,0.45) 0%, transparent 45%)', mixBlendMode: 'screen'}} />
+    <Full>
+      <Cam k={interpolate(g, [0, len - ro], [1.04, 1.12], CL)} origin="540px 1150px">
+        <Station f={f + from} train={tr} blur={0.4 + 0.6 * Math.min(1, g / 30)} season={2.2} dusk={0.85} clock={null}>
+          <OnBench f={f + from} hold="phone" mood="pensive" look={[0, 10]} shrug={0.4} />
+        </Station>
+      </Cam>
+      <Full style={{background: 'linear-gradient(180deg, rgba(43,33,56,0.55) 0%, transparent 35%)'}} />
       {text}
     </Full>
   );
 };
 
-// ═════════════ 2 · LAS ESPERAS: manos con la carta → reacción ═════════════
+// ═════════════ 2 · LAS ESPERAS: manos con la carta → tablero de salidas «EN ESPERA» ═════════════
 export const Esperas: React.FC<P> = ({from}) => {
   const f = useCurrentFrame();
   const re = E('e_reaccion', from);
+  const len = sceneLen(from);
   if (f < re) {
     return (
       <Full>
@@ -126,50 +128,46 @@ export const Esperas: React.FC<P> = ({from}) => {
     );
   }
   const g = f - re;
-  const drop = ease(g, 6, 34, 0, 1, Easing.inOut(Easing.cubic));
   return (
     <Full>
-      <Cam k={interpolate(g, [0, 90], [1.42, 1.55], CL)} origin="520px 1000px">
-        <Street f={f + from} pan={-60} glow={0.4} />
-        <svg width={1080} height={1920} style={{...abs, inset: 0}}>
-          <g transform={`translate(470 ${1580 - 1120 * 0.64}) scale(0.64)`}>
-            <Walker l={PROTA} f={f + from} hold="card" tote mood="pensive" look={[2, 7 + drop * 2]} headDrop={0.2 + 0.6 * drop}>
-              <g transform={`translate(70 ${420 + drop * 90}) rotate(${-6 + drop * 16}) scale(0.42)`}>
-                <Notice stamp={1} />
-              </g>
-            </Walker>
-          </g>
-        </svg>
+      <Cam k={interpolate(g, [0, len - re], [1.18, 1.0], {...CL, easing: Easing.out(Easing.quad)})} y={interpolate(g, [0, len - re], [120, 0], CL)} origin="540px 700px">
+        <DepartureBoard f={f + from} />
       </Cam>
-      <Desat o={ease(g, 6, 40, 0.1, 0.55)} />
     </Full>
   );
 };
 
-// ═════════════ 3 · LA VIDA NO ESTÁ EN PAUSA: travelling por la calle ═════════════
+// ═════════════ 3 · VIVIR ESPERANDO: pasan los trenes y las estaciones del año; ella sigue en el banco ═════════════
 export const Pausa: React.FC<P> = ({from}) => {
   const f = useCurrentFrame();
   const len = sceneLen(from);
-  const x = interpolate(f, [0, len], [-120, 960], CL);
-  const color = ease(f, len * 0.45, len * 0.85, 0, 1, Easing.inOut(Easing.cubic));
-  const up = ease(f, len * 0.5, len * 0.7, 0, 1, Easing.inOut(Easing.cubic));
   const fr = fit(E('p_frase', from), 28, len);
-  const cerca = Q('s3_vida', from) - 10; // «…nuestra vida finalmente comienza» → travelling cercano que la acompaña
+  const cerca = Q('s3_vida', from) - 10; // «…nuestra vida finalmente comienza» → plano cercano, luz que vuelve
+  const season = interpolate(f, [0, cerca], [0, 3.4], CL) + interpolate(f, [cerca, len], [0, 0.6], CL);
+  const pass = (a: number) => (f >= a && f < a + 34 ? -3800 + ((f - a) / 34) * 5200 : null);
+  const train = pass(14) ?? pass(78) ?? pass(132);
+  const warm = ease(f, cerca, len, 0, 1, Easing.inOut(Easing.cubic));
+  const station = (
+    <Station f={f + from} train={train} blur={1} season={season} dusk={0.7 - 0.55 * warm} clock={f * 14}>
+      <OnBench f={f + from} hold="lap" suitcase mood={warm > 0.4 ? 'soft' : 'pensive'} look={warm > 0.4 ? [3, -8] : [2, 10]} shrug={0.5 * (1 - warm)} />
+    </Station>
+  );
   return (
     <Full>
-      <Cam k={f < cerca ? interpolate(f, [0, cerca], [1.22, 1.1], CL) : interpolate(f, [cerca, len], [1.75, 1.85], CL)} x={f < cerca ? interpolate(x, [-120, 960], [70, -70]) : 540 - x} y={f < cerca ? interpolate(f, [0, len], [-40, 30], CL) : 120} origin={f < cerca ? '540px 1150px' : '540px 1000px'}>
-        <Street f={f + from} pan={-x * 0.35} glow={0.3 + 0.7 * color} />
-        <svg width={1080} height={1920} style={{...abs, inset: 0}}>
-          <Birds f={f + from} />
-          <g transform={`translate(${x} ${1580 - 1120 * 0.64}) scale(0.64)`}>
-            <Walker l={PROTA} f={f + from} walk={0.95} tote mood={up > 0.5 ? 'soft' : 'pensive'} look={up > 0.5 ? [4, -5] : [3, 7]} headDrop={0.6 * (1 - up)} />
-          </g>
-        </svg>
-      </Cam>
-      <Desat o={0.45 * (1 - color)} />
-      <Full style={{background: `radial-gradient(circle at 75% 30%, rgba(255,226,170,${0.3 * color}) 0%, transparent 55%)`}} />
-      <div style={{...abs, left: 90, right: 90, top: 200}}>
-        <div style={{...H, fontSize: 100, fontStyle: 'italic', color: C.plum, textShadow: GLOW}}>
+      {f < cerca ? (
+        <Cam k={interpolate(f, [0, cerca], [1.0, 1.1], CL)} origin="540px 1300px">
+          {station}
+        </Cam>
+      ) : (
+        <Cam k={interpolate(f, [cerca, len], [2.0, 2.12], CL)} y={140} origin="540px 1080px">
+          {station}
+        </Cam>
+      )}
+      <Desat o={0.35 * (1 - warm)} />
+      <Full style={{background: `radial-gradient(circle at 30% 35%, rgba(255,226,170,${0.35 * warm}) 0%, transparent 55%)`}} />
+      <Full style={{background: 'linear-gradient(0deg, rgba(43,33,56,0.6) 0%, transparent 32%)'}} />
+      <div style={{...abs, left: 90, right: 90, top: 1500}}>
+        <div style={{...H, fontSize: 100, fontStyle: 'italic', color: C.paper, textShadow: '0 4px 26px rgba(43,33,56,0.75)'}}>
           <Words text="esperando que algo cambie…" d={fr} stagger={6} />
         </div>
       </div>
@@ -177,51 +175,30 @@ export const Pausa: React.FC<P> = ({from}) => {
   );
 };
 
-// ═════════════ 4 · PABLO (gradación cálida, contexto histórico) ═════════════
-const Sepia: React.FC = () => (
+// ═════════════ 4 · PABLO: Roma de noche → su mano encadenada escribe → el rollo se abre ═════════════
+const Sepia: React.FC<{o?: number}> = ({o = 1}) => (
   <>
-    <Full style={{background: '#E8C79A', mixBlendMode: 'multiply', opacity: 0.32}} />
-    <Full style={{background: 'radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(90,58,40,0.28) 100%)'}} />
+    <Full style={{background: '#E8C79A', mixBlendMode: 'multiply', opacity: 0.3 * o}} />
+    <Full style={{background: 'radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(60,38,28,0.35) 100%)'}} />
   </>
 );
-const RomanScene: React.FC<{f: number; clink: number}> = ({f, clink}) => {
-  const s = 0.62;
-  const jig = f >= clink && f < clink + 14 ? Math.sin((f - clink) * 1.6) * 28 * (1 - (f - clink) / 14) : 0;
+const ScrollVerse: React.FC<{f: number; markAt: number; wordsAt: number; secondAt: number}> = ({f, markAt, wordsAt, secondAt}) => {
+  const open = ease(f, 0, 18, 0, 1, Easing.out(Easing.cubic));
   return (
-    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{...abs, inset: 0}}>
-      <RomanRoom f={f} />
-      <g transform={`translate(250 ${1720 - 1120 * s}) scale(${s})`}>
-        <Soldier f={f} />
-      </g>
-      <g transform={`translate(720 ${1380 - 540 * s}) scale(${s})`}>
-        <PabloWriting f={f} />
-      </g>
-      <g transform="translate(720 1380)">
-        <Table w={560} />
-      </g>
-      <Chain x1={720 - 96 * s} y1={1380 - 28 * s} x2={250 - 146 * s} y2={1720 - 1120 * s + 600 * s} sag={300 + jig} s={0.9} />
-    </svg>
-  );
-};
-const PapyrusVerse: React.FC<{f: number; markAt: number; wordsAt: number; secondAt: number}> = ({f, markAt, wordsAt, secondAt}) => {
-  const sweep = interpolate(f, [0, 150], [-400, 1300], CL);
-  return (
-    <Full style={{background: '#7E5F4E'}}>
+    <Full style={{background: '#5E3F30'}}>
       <svg width={1080} height={1920} style={{...abs, inset: 0}}>
-        <g transform={`translate(540 980) rotate(-3) scale(${interpolate(f, [0, 150], [1.06, 1.12], CL)})`}>
-          <Papyrus />
-        </g>
-        <g transform={`translate(${880 + Math.sin(f / 3.2) * 6} ${1700 + Math.abs(Math.sin(f / 3.2)) * -4}) rotate(-28)`}>
-          <rect x={-8} y={-520} width={16} height={520} rx={6} fill="#5A4234" />
-          <path d="M-8 -520 L0 -560 L8 -520Z" fill="#2B1E26" />
+        {Array.from({length: 14}).map((_, i) => (
+          <path key={i} d={`M-20 ${i * 150 + 40} C 300 ${i * 150 + 20}, 700 ${i * 150 + 70}, 1100 ${i * 150 + 30}`} stroke="#533628" strokeWidth={5} fill="none" />
+        ))}
+        <g transform={`translate(540 960) scale(${interpolate(f, [0, 150], [1.0, 1.05], CL)}) translate(-540 -960)`}>
+          <Scroll open={open} />
         </g>
       </svg>
-      <Full style={{background: `linear-gradient(100deg, transparent ${sweep - 300}px, rgba(255,240,208,0.28) ${sweep}px, transparent ${sweep + 300}px)`}} />
-      <div style={{...abs, left: 130, right: 120, top: 600, transform: 'rotate(-3deg)'}}>
+      <div style={{...abs, left: 150, right: 140, top: 560, opacity: ease(f, 10, 18)}}>
         <div style={{...kicker, color: '#6E4E3E'}}>
           <Reveal d={wordsAt}>FILIPENSES 4:11 · RVR1960</Reveal>
         </div>
-        <div style={{...H, fontSize: 88, lineHeight: 1.2, marginTop: 34, color: '#3A2830'}}>
+        <div style={{...H, fontSize: 86, lineHeight: 1.2, marginTop: 34, color: '#3A2830'}}>
           <Reveal d={wordsAt + 2}>«…</Reveal>
           <Reveal d={wordsAt + 4}>
             <Mark d={markAt} dur={16} h={0.5} color="rgba(212,175,124,0.6)">
@@ -236,37 +213,39 @@ const PapyrusVerse: React.FC<{f: number; markAt: number; wordsAt: number; second
 };
 export const Pablo: React.FC<P> = ({from}) => {
   const f = useCurrentFrame();
-  const med = E('pa_medio', from);
+  const mano = E('pa_preso', from);
   const pap = E('pa_papiro', from);
-  let shot: React.ReactNode;
   if (f >= pap) {
-    shot = <PapyrusVerse f={f - pap} wordsAt={0} markAt={Q('s4_aprendido', from) - pap} secondAt={Q('s4_cualquiera', from) - pap - 4} />;
-  } else if (f >= med) {
-    const g = f - med;
-    shot = (
-      <>
-        <Cam k={interpolate(g, [0, 60], [1.9, 2.08], CL)} origin="760px 1300px">
-          <RomanScene f={f + from} clink={-999} />
-        </Cam>
-        <Full style={{background: `radial-gradient(circle at ${72 + Math.sin(g / 26) * 8}% 18%, rgba(255,236,196,0.42) 0%, transparent 52%)`}} />
-      </>
+    const g = f - pap;
+    return (
+      <Full>
+        <ScrollVerse f={g} wordsAt={Math.max(12, 0)} markAt={Math.max(20, Q('s4_aprendido', from) - pap)} secondAt={Q('s4_cualquiera', from) - pap - 4} />
+        <Sepia o={0.6} />
+      </Full>
     );
-  } else {
-    shot = (
-      <Cam k={interpolate(f, [0, med], [1.0, 1.2], {...CL, easing: Easing.inOut(Easing.quad)})} x={interpolate(f, [0, med], [-40, 0], CL)} origin="640px 1250px">
-        <RomanScene f={f + from} clink={E('pa_preso', from)} />
-      </Cam>
+  }
+  if (f >= mano) {
+    const g = f - mano;
+    return (
+      <Full>
+        <Cam k={interpolate(g, [0, pap - mano], [1.08, 1.0], CL)} origin="540px 1000px">
+          <PaulHand f={f + from} p={interpolate(g, [0, pap - mano], [0.05, 0.75], CL)} jig={g < 14 ? (14 - g) / 4 : 0} />
+        </Cam>
+        <Sepia />
+      </Full>
     );
   }
   return (
     <Full>
-      {shot}
-      <Sepia />
+      <Cam k={interpolate(f, [0, mano], [1.0, 1.45], {...CL, easing: Easing.inOut(Easing.quad)})} origin="680px 1120px">
+        <RomeNight f={f + from} />
+      </Cam>
+      <Full style={{background: 'radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(20,14,30,0.4) 100%)'}} />
     </Full>
   );
 };
 
-// ═════════════ 5 · EL APRENDIZAJE: el papiro se funde en su Biblia → sala ═════════════
+// ═════════════ 5 · EL APRENDIZAJE: el rollo se funde en su Biblia → taller de alfarería («se forma») ═════════════
 export const Aprende: React.FC<P> = ({from}) => {
   const f = useCurrentFrame();
   const len = sceneLen(from);
@@ -282,24 +261,30 @@ export const Aprende: React.FC<P> = ({from}) => {
           </g>
         </svg>
         <Full style={{opacity: 1 - mix}}>
-          <PapyrusVerse f={150 + f} wordsAt={-100} markAt={-100} secondAt={-100} />
-          <Sepia />
+          <ScrollVerse f={150 + f} wordsAt={-100} markAt={-100} secondAt={-100} />
+          <Sepia o={0.6} />
         </Full>
       </Full>
     );
   }
   const g = f - sala;
   const t1 = fit(tit, 6, len);
-  const cerca = L('s5d', from) - 4; // «se forma mientras aprendemos a confiar en Dios» → plano más cercano
-  const camK = f < cerca ? interpolate(g, [0, cerca - sala], [1.08, 1.3], {...CL, easing: Easing.inOut(Easing.quad)}) : interpolate(f, [cerca, len], [1.95, 2.1], CL);
+  const cerca = L('s5d', from) - 4; // «se forma mientras aprendemos a confiar en Dios» → las manos dan forma al barro
+  const shot =
+    f < cerca ? (
+      <Cam k={interpolate(g, [0, cerca - sala], [1.0, 1.12], {...CL, easing: Easing.inOut(Easing.quad)})} origin="540px 1300px">
+        <PotteryStudio f={f + from} form={interpolate(g, [0, cerca - sala], [0, 0.45], CL)} mood={f > tit + 10 ? 'smile' : 'soft'} look={f > tit + 10 ? [0, 4] : [0, 12]} />
+      </Cam>
+    ) : (
+      <Cam k={interpolate(f, [cerca, len], [1.0, 1.06], CL)} origin="540px 1200px">
+        <PotteryHands f={f + from} form={interpolate(f, [cerca, len - 10], [0.45, 1], {...CL, easing: Easing.inOut(Easing.cubic)})} />
+      </Cam>
+    );
   return (
     <Full style={{background: C.wall}}>
-      <Cam k={camK} y={f < cerca ? interpolate(g, [0, cerca - sala], [0, -30], CL) : 120} origin={f < cerca ? '615px 1150px' : '615px 1000px'}>
-        <Room f={f + from} after alone hold="bible" mood={f > tit + 10 ? 'smile' : 'soft'} look={f > tit + 10 ? [2, -4] : [0, 8]} />
-      </Cam>
-      <Full style={{background: `radial-gradient(circle at 25% 28%, rgba(255,232,190,${0.25 + 0.2 * ease(f, tit, tit + 30)}) 0%, transparent 55%)`}} />
+      {shot}
       <svg width={1080} height={1920} style={{...abs, inset: 0}}>
-        <Sparkle x={830} y={1020} d={tit + 30} s={0.8} />
+        <Sparkle x={830} y={1120} d={cerca + 40} s={0.8} />
       </svg>
       <div style={{...abs, left: 80, right: 80, top: 140, background: C.paper, boxShadow: '0 24px 50px rgba(62,41,67,0.18)', padding: '44px 46px 50px', transform: `rotate(-1.5deg) translateY(${interpolate(spr(f, t1 - 6, 14, 120), [0, 1], [-260, 0])}px)`, opacity: ease(f, t1 - 6, t1)}}>
         <div style={{...H, fontWeight: 600, fontSize: 92, color: C.plum}}>
@@ -313,23 +298,25 @@ export const Aprende: React.FC<P> = ({from}) => {
   );
 };
 
-// ═════════════ 6 · VIVIR CON PROPÓSITO: con otras → café → regar la planta ═════════════
+// ═════════════ 6 · VIVIR CON PROPÓSITO: guarda el boleto → puesto de flores → riega su planta ═════════════
 export const Proposito: React.FC<P> = ({from}) => {
   const f = useCurrentFrame();
   const len = sceneLen(from);
   const cafe = E('v_cafe', from);
   const pl = E('v_planta', from);
+  const dar = E('v_dar', from);
   let shot: React.ReactNode;
   if (f < cafe) {
+    const put = ease(f, dar, dar + 22, 0, 1, Easing.inOut(Easing.cubic));
     shot = (
-      <Cam k={interpolate(f, [0, cafe], [1.12, 1.0], CL)} x={interpolate(f, [0, cafe], [-30, 20], CL)} origin="540px 1150px">
-        <Community f={f + from} give={ease(f, E('v_dar', from), E('v_dar', from) + 24, 0, 1, Easing.inOut(Easing.cubic))} />
+      <Cam k={interpolate(f, [0, cafe], [1.35, 1.12], CL)} origin="540px 1200px">
+        <PlatformTicket f={f + from} put={put} walk={ease(f, dar + 18, cafe, 0, 1)} />
       </Cam>
     );
   } else if (f < pl) {
     shot = (
-      <Cam k={interpolate(f, [cafe, pl], [1.0, 1.1], CL)} origin="360px 1100px">
-        <Kitchen f={f + from} mood="smile" />
+      <Cam k={interpolate(f, [cafe, pl], [1.0, 1.1], CL)} x={interpolate(f, [cafe, pl], [20, -20], CL)} origin="500px 1300px">
+        <FlowerStall f={f + from} give={ease(f, cafe + 18, cafe + 44, 0, 1, Easing.inOut(Easing.cubic))} />
       </Cam>
     );
   } else {
@@ -361,7 +348,7 @@ export const Proposito: React.FC<P> = ({from}) => {
   );
 };
 
-// ═════════════ 7 · CONFIANZA: Biblia bajo la lámpara → rostro → ventana abierta ═════════════
+// ═════════════ 7 · CONFIANZA: ora en el porche → primer plano → descansa bajo las estrellas (cenital) ═════════════
 export const Confianza: React.FC<P> = ({from}) => {
   const f = useCurrentFrame();
   const len = sceneLen(from);
@@ -369,27 +356,19 @@ export const Confianza: React.FC<P> = ({from}) => {
   const ve = E('c_ventana', from);
   if (f < ro) {
     return (
-      <Full style={{background: '#2B2138'}}>
-        <svg width={1080} height={1920} style={{...abs, inset: 0}}>
-          <g transform={`translate(540 1060) rotate(4) scale(${interpolate(f, [0, ro], [0.86, 0.92], CL)})`}>
-            <BiblePages />
-          </g>
-        </svg>
-        <Full style={{background: 'rgba(43,33,70,0.45)', mixBlendMode: 'multiply'}} />
-        <Full style={{background: 'radial-gradient(circle at 70% 30%, rgba(255,214,150,0.55) 0%, transparent 50%)', mixBlendMode: 'screen'}} />
+      <Full>
+        <Cam k={interpolate(f, [0, ro], [1.0, 1.1], CL)} origin="540px 1250px">
+          <Porch f={f + from} />
+        </Cam>
       </Full>
     );
   }
   if (f < ve) {
-    const g = f - ro;
     return (
-      <Full style={{background: 'radial-gradient(circle at 80% 40%, #5A4570 0%, #2B2138 60%)'}}>
-        <svg width={1080} height={1920} style={{...abs, inset: 0, filter: 'brightness(0.85)'}}>
-          <g transform={`translate(${560 - g * 0.3} 1300) scale(${interpolate(g, [0, 70], [2.5, 2.6], CL)})`}>
-            <Bust l={PROTA} f={f + from} mood="soft" look={[3, -7]} />
-          </g>
-        </svg>
-        <Full style={{background: 'radial-gradient(circle at 90% 55%, rgba(255,210,150,0.45) 0%, transparent 40%)', mixBlendMode: 'screen'}} />
+      <Full>
+        <Cam k={interpolate(f, [ro, ve], [2.3, 2.42], CL)} x={0} y={260} origin="540px 1050px">
+          <Porch f={f + from} />
+        </Cam>
       </Full>
     );
   }
@@ -398,10 +377,11 @@ export const Confianza: React.FC<P> = ({from}) => {
   const t1 = fit(E('c_titulo', from), 10, len);
   const t2 = fit(E('c_espera', from), 28, len);
   return (
-    <Full>
-      <Cam k={interpolate(g, [0, len - ve], [1.22, 1.02], {...CL, easing: Easing.out(Easing.quad)})} origin="540px 1100px">
-        <PrayerRoom f={f + from} />
-      </Cam>
+    <Full style={{background: '#2F3D36'}}>
+      <div style={{...abs, inset: 0, transformOrigin: '540px 1000px', transform: `rotate(${interpolate(g, [0, len - ve], [4, -2], CL)}deg) scale(${interpolate(g, [0, len - ve], [1.3, 1.08], {...CL, easing: Easing.out(Easing.quad)})})`}}>
+        <Blanket f={f + from} />
+      </div>
+      <Full style={{background: 'linear-gradient(180deg, rgba(30,26,46,0.7) 0%, transparent 30%)'}} />
       <div style={{...abs, left: 80, right: 80, top: 96}}>
         <div style={{...H, fontSize: 108, color: C.paper, position: 'relative', display: 'inline-block'}}>
           <Reveal d={t1}>Confía en Dios</Reveal>
@@ -417,7 +397,7 @@ export const Confianza: React.FC<P> = ({from}) => {
   );
 };
 
-// ═════════════ 8 · COMUNIDAD: amigas caminando → logotipo y CTA ═════════════
+// ═════════════ 8 · COMUNIDAD: amigas por la orilla al amanecer → logotipo y CTA ═════════════
 export const Cierre: React.FC<P> = ({from}) => {
   const f = useCurrentFrame();
   const lg = E('f_logo', from);
@@ -426,7 +406,7 @@ export const Cierre: React.FC<P> = ({from}) => {
     return (
       <Full>
         <Cam k={interpolate(f, [0, lg], [1.0, 1.16], {...CL, easing: Easing.inOut(Easing.quad)})} origin="540px 1300px">
-          <Garden f={f + from} amp={1.3} walkY={interpolate(f, [0, lg], [0, 50], CL)} near={interpolate(f, [0, lg], [0, 0.9], CL)} />
+          <Beach f={f + from} walkY={interpolate(f, [0, lg], [0, 40], CL)} near={interpolate(f, [0, lg], [0, 1], CL)} />
         </Cam>
         <Full style={{background: 'radial-gradient(ellipse at 50% 34%, rgba(255,248,236,0.7) 0%, transparent 42%)'}} />
         <div style={{...abs, left: 0, right: 0, top: 640, textAlign: 'center'}}>

@@ -40,3 +40,18 @@ La versión anterior del montaje se conserva en `src/scenes_v1.tsx.txt` y `out/V
 
 ## v3
 Corrección ortográfica visual: en la escena 7 la «T» mayúscula de Allura tenía un adorno sobre la «a» que parecía una segunda tilde; ahora se escribe «también durante la espera» (solo tilde en la «é»). Mismo montaje, voz y audio que v2. Archivo: `out/VIRTUOSAS_Reel3_Contentamiento_FINAL_v3.mp4`.
+
+## v4 — escenarios propios del Reel 3
+Para que el episodio tenga su propia identidad, ningún escenario se comparte con el video anterior de contentamiento (calle, sala, cocina, comunidad, cuarto de oración, jardín y habitación romana quedaron fuera). Motivo visual nuevo: **la estación de la espera** (`src/world3.tsx`).
+
+1. Teléfono → andén: el tren se va con todos y ella se queda en el banco.
+2. Manos con la carta → tablero de salidas «EN ESPERA» y ella orando en el banco.
+3. Pasan los trenes y las estaciones del año (primavera → invierno), el reloj gira; en «finalmente comienza» plano cercano y vuelve la luz.
+4. Roma de noche (casa alquilada, Hch 28:30) → la mano encadenada de Pablo escribe junto a la lámpara → rollo que se abre con Filipenses 4:11.
+5. El rollo se funde en su Biblia → taller de alfarería; en «se forma» las manos dan forma a la vasija.
+6. Guarda el boleto y deja el andén → puesto de flores con la señora → riega su planta.
+7. Ora en el porche entre luciérnagas → primer plano → descansa sobre una manta, plano cenital.
+8. Tres amigas por la orilla al amanecer → logotipo y CTA.
+
+Guion, voz, tiempos, música y efectos idénticos a v2/v3. La v2/v3 del montaje se conserva en `src/scenes_v2.tsx.txt`.
+Archivos: `out/VIRTUOSAS_Reel3_Contentamiento_FINAL_v4.mp4`, `out/REVISION_Reel3_v4_media-resolucion.mp4`.
